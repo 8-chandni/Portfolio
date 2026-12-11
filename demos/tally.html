@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compressor serial manager with Tally · demo with sample data</title>
+<style>
+:root{--blue:#1d4ed8;--blue2:#1e40af;--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--grn:#15803d;--red:#b91c1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;padding:6px 14px;text-align:center}
+#login{min-height:calc(100vh - 30px);display:grid;place-items:center;padding:20px}
+.lc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;width:min(380px,100%);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lc h1{margin:0;font-size:20px;letter-spacing:.04em}.lc p{color:var(--mute);margin:2px 0 18px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:12px}
+input,select,textarea{padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:400}
+.b{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:500}
+.b.p{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}.b.p:hover{background:var(--blue2)}
+.b.s{padding:4px 9px;font-size:12.5px}.b.w{width:100%;padding:10px}
+#app{display:none}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;max-width:1200px;margin:0 auto}
+.hd b{letter-spacing:.04em}
+.tabs{display:flex;gap:2px;overflow-x:auto;max-width:1200px;margin:0 auto;padding:0 14px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;cursor:pointer;white-space:nowrap;color:var(--mute);font-weight:500}
+.tabs button.on{color:var(--blue);border-color:var(--blue)}
+main{max-width:1200px;margin:0 auto;padding:18px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:16px}.sub{color:var(--mute);margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.st .l{color:var(--mute);font-size:12.5px}.st .n{font-size:24px;font-weight:700}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.photo{border:2px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;color:var(--mute);cursor:pointer;background:#f8fafc}
+.photo.done{border-style:solid;border-color:#86efac;background:#f0fdf4;color:var(--grn)}
+.scan{font:600 18px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:14px;border:2px solid var(--blue);border-radius:10px;width:100%}
+.scan:disabled{border-color:#cbd5e1;background:#f8fafc}
+.log{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.log div{display:flex;justify-content:space-between;padding:7px 11px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.log .dup{background:#fef2f2;color:var(--red)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f8fafc;font-size:12px;color:#475569}
+.r{text-align:right}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.g{background:#dcfce7;color:#166534}.a{background:#fef3c7;color:#92400e}.x{background:#e2e8f0;color:#334155}.bl{background:#dbeafe;color:#1e40af}.rd{background:#fee2e2;color:#991b1b}
+.lh{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#fff}
+.lh .top{display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--blue);padding-bottom:8px;margin-bottom:10px}
+.lh.js .top{border-color:#0f766e}
+.hint{font-size:12px;color:var(--mute);font-weight:400}
+.prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.prev button{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;cursor:pointer}
+.res{padding:12px;border-radius:10px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:30}#toast.on{opacity:1}
+@media(max-width:700px){main{padding:14px}.hd{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo with sample data.</b> Runs in your browser only. Model numbers, customers and prices here are made up.</div>
+<section id="login"><div class="lc"><h1>COMPRESSOR SERIALS</h1><p>Compressor serial number management</p>
+<form onsubmit="enter(event)"><label>Email<input value="demo@sample.in" readonly></label><label>Password<input type="password" value="demo-only" readonly></label><button class="b p w">Sign in to the demo</button></form>
+<p style="font-size:12.5px;color:var(--mute);margin:14px 0 0">Accounts are created by the administrator. There is no public sign-up.</p></div></section>
+<div id="app">
+<header><div class="hd"><b>COMPRESSOR SERIALS</b><span style="color:var(--mute);font-size:13px">Admin · demo</span></div><div class="tabs" id="tabs"></div></header>
+<main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2300)}
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const T=D(0);
+let actx;function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=ok?1320:220;g.gain.value=.05;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(ok?.09:.28))}catch(e){}}
+const MODELS={
+ 'HX-180V':{p:'Hermetic compressor 1.5 TR R32',hsn:'84143000',u:'Nos',gst:18,rate:11800,wm:18,prev:[['Cool Air Traders',11650],['Frost Point Services',11900]]},
+ 'RT-240K':{p:'Rotary compressor 2 TR R410A',hsn:'84143000',u:'Nos',gst:18,rate:14250,wm:12,prev:[['Polar HVAC',14100]]},
+ 'SC-090A':{p:'Scroll compressor 0.75 TR R22',hsn:'84143000',u:'Nos',gst:18,rate:7900,wm:null,prev:[]}};
+let units=[
+ {sn:'HX24A00117',m:'HX-180V',in:D(-40),st:'Sold',cust:'Cool Air Traders',sold:D(-20),wm:18,tally:'Synced'},
+ {sn:'HX24A00118',m:'HX-180V',in:D(-40),st:'In stock',cust:'',sold:'',wm:18,tally:'Synced'},
+ {sn:'RT24B01052',m:'RT-240K',in:D(-25),st:'Sold',cust:'Polar HVAC',sold:D(-3),wm:12,tally:'Synced'},
+ {sn:'RT24B01053',m:'RT-240K',in:D(-25),st:'In stock',cust:'',sold:'',wm:12,tally:'Pending'},
+ {sn:'SC24C00410',m:'SC-090A',in:D(-10),st:'In stock',cust:'',sold:'',wm:null,tally:'Pending'}];
+let tab='dash',model=null,batch=[],warnModel=false;
+let quotes=[{no:'A/26-27/041',co:'A',cust:'Frost Point Services',on:D(-2),rev:1,lines:[{m:'HX-180V',q:4,r:11900}]}],q=null;
+const TABS=[['dash','Dashboard'],['recv','Receive carton'],['units','Serials & warranty'],['quo','Quotations'],['tally','Tally sync']];
+function enter(e){e.preventDefault();$('#login').style.display='none';$('#app').style.display='block';draw()}
+function go(t){tab=t;draw();scrollTo(0,0)}
+const wEnd=u=>{if(!u.sold||!u.wm)return '';const d=new Date(u.sold);d.setMonth(d.getMonth()+u.wm);return d.toISOString().slice(0,10)};
+const V={};
+V.dash=()=>`<div class="grid">${[['Units in stock',units.filter(u=>u.st==='In stock').length],['Sold, under warranty',units.filter(u=>u.st==='Sold'&&wEnd(u)>=T).length],['Waiting for Tally',units.filter(u=>u.tally==='Pending').length],['Quotations this month',quotes.length]].map(s=>`<div class="st"><div class="l">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div>
+<div class="two"><div class="card"><h2>Receive a carton</h2><p class="sub">Photograph the model label once, then scan every serial.</p><button class="b p" onclick="go('recv')">Start receiving</button></div>
+<div class="card"><h2>Warranty check</h2><p class="sub">Type a serial to see who bought it and when its warranty ends.</p><button class="b" onclick="go('units')">Look up a serial</button></div>
+<div class="card"><h2>New quotation</h2><p class="sub">Pick one of two company letterheads. Model numbers fill the rest.</p><button class="b" onclick="newQ()">New quotation</button></div></div>`;
+V.recv=()=>`<div class="two"><div class="card"><h2>1. Model number</h2><p class="sub">Take one photo of the carton label. The app reads the model number from the picture.</p>
+<div class="photo ${model?'done':''}" onclick="snap()">${model?`✓ Read from photo: <b>${model}</b><br><span class="hint">${MODELS[model].p}</span>`:'📷 Tap to photograph the model label<br><span class="hint">Demo: picks a sample label</span>'}</div>
+${warnModel?`<div class="res" style="background:#fffbeb;border:1px solid #fde68a"><b>This model has no supplier warranty yet.</b><label style="margin:8px 0 6px">Supplier warranty (months)<input id="wmo" type="number" value="12"></label><button class="b p s" onclick="setW()">Save and backfill units in stock</button></div>`:''}
+<div style="margin-top:10px"><button class="b s" onclick="model=null;warnModel=false;batch=[];draw()">Change model</button></div></div>
+<div class="card"><h2>2. Scan serials</h2><p class="sub">Use the USB or Bluetooth scanner. The box keeps focus, a repeated scan is ignored, and you hear a beep for each one.</p>
+<input class="scan" id="scan" placeholder="${model?'Scan or type a serial, then Enter':'Photograph the model first'}" ${model&&!warnModel?'':'disabled'} autocomplete="off">
+<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="b s" ${model&&!warnModel?'':'disabled'} onclick="fake()">Simulate a scan</button><button class="b s" ${model&&!warnModel?'':'disabled'} onclick="fake(true)">Simulate a repeat</button></div>
+<div class="log">${batch.map(b=>`<div class="${b.dup?'dup':''}"><span>${b.sn}</span><span>${b.dup?'already scanned':'✓ added'}</span></div>`).join('')||'<div style="color:var(--mute)">No scans yet.</div>'}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>${batch.filter(b=>!b.dup).length} units</b><button class="b p" ${batch.some(b=>!b.dup)?'':'disabled'} onclick="saveBatch()">Save carton</button></div></div></div>`;
+function snap(){const ks=Object.keys(MODELS);model=ks[(ks.indexOf(model)+1)%ks.length];batch=[];warnModel=!MODELS[model].wm;toast('Model read from the label: '+model);draw()}
+function setW(){const m=+$('#wmo').value||12;MODELS[model].wm=m;let n=0;units.forEach(u=>{if(u.m===model&&!u.wm){u.wm=m;n++}});warnModel=false;toast('Warranty saved. '+n+' unit'+(n===1?'':'s')+' in stock updated.');draw()}
+function add(sn){sn=sn.trim().toUpperCase();if(!sn)return;const dup=batch.some(b=>b.sn===sn&&!b.dup)||units.some(u=>u.sn===sn);batch.unshift({sn,dup});beep(!dup);draw()}
+let seq=200;function fake(rep){const pre=model.slice(0,2)+'24Z';add(rep&&batch.length?batch.find(b=>!b.dup).sn:pre+String(seq++).padStart(5,'0'))}
+function saveBatch(){const ok=batch.filter(b=>!b.dup);ok.forEach(b=>units.unshift({sn:b.sn,m:model,in:T,st:'In stock',cust:'',sold:'',wm:MODELS[model].wm,tally:'Pending'}));toast(ok.length+' units saved. They will go to Tally on the next sync.');batch=[];go('units')}
+let look='';
+V.units=()=>{const f=units.filter(u=>(u.sn+u.m+u.cust).toLowerCase().includes(look.toLowerCase()));const one=look.length>5&&f.length===1?f[0]:null;
+return `<div class="card"><h2>Serials &amp; warranty</h2><input id="look" placeholder="Search serial, model or customer" value="${esc(look)}" style="width:100%;margin:6px 0 0">
+${one?`<div class="res" style="background:${one.st==='Sold'?(wEnd(one)>=T?'#f0fdf4':'#fef2f2'):'#eff6ff'}"><b>${one.sn}</b> · ${one.m}<br>${one.st==='Sold'?`Sold to ${esc(one.cust)} on ${one.sold}. Warranty ${wEnd(one)>=T?'runs until':'ended on'} <b>${wEnd(one)}</b>.`:'In stock since '+one.in+'. Warranty starts when Tally shows it sold.'}</div>`:''}</div>
+<div class="tw"><table><thead><tr><th>Serial</th><th>Model</th><th>Received</th><th>Status</th><th>Customer</th><th>Warranty until</th><th>Tally</th></tr></thead><tbody>${f.map(u=>`<tr><td><b>${u.sn}</b></td><td>${u.m}</td><td>${u.in}</td><td><span class="pill ${u.st==='Sold'?'bl':'x'}">${u.st}</span></td><td>${esc(u.cust||'—')}</td><td>${u.st==='Sold'?wEnd(u):(u.wm?u.wm+' months from sale':'<span class="pill a">not set</span>')}</td><td><span class="pill ${u.tally==='Synced'?'g':'a'}">${u.tally}</span></td></tr>`).join('')}</tbody></table></div>`};
+function newQ(){q={no:'',co:'A',cust:'',on:T,rev:0,lines:[{m:'',q:1,r:0}]};go('quo')}
+V.quo=()=>{if(!q)return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0;font-size:16px">Quotations</h2><button class="b p" onclick="newQ()">New quotation</button></div><div class="tw"><table><thead><tr><th>No.</th><th>Letterhead</th><th>Customer</th><th>Date</th><th class="r">Total</th><th>Revisions</th><th></th></tr></thead><tbody>${quotes.map((x,i)=>`<tr><td>${x.no}</td><td>${x.co}</td><td>${esc(x.cust)}</td><td>${x.on}</td><td class="r">${inr(tot(x).g)}</td><td>${x.rev}</td><td><button class="b s" onclick="q=JSON.parse(JSON.stringify(quotes[${i}]));q.i=${i};draw()">Edit</button> <button class="b s" onclick="dupQ(${i})">Duplicate</button></td></tr>`).join('')}</tbody></table></div>`;
+const t=tot(q);return `<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label style="margin:0">Letterhead<select onchange="q.co=this.value;draw()"><option value="A" ${q.co==='A'?'selected':''}>Letterhead A · company one</option><option value="B" ${q.co==='B'?'selected':''}>Letterhead B · company two</option></select></label><label style="margin:0;flex:1">Customer<input id="qc" value="${esc(q.cust)}" placeholder="Customer name"></label></div>
+<div class="lh ${q.co==='B'?'js':''}"><div class="top"><div><b>${q.co==='A'?'Sample Refrigeration Co.':'Sample Cooling Traders'}</b><div class="hint">Letterhead for ${q.co} · GSTIN 24XXXXX0000X1Z5 (sample)</div></div><div class="hint" style="text-align:right">Quotation<br>${q.no||'new'} · ${q.on}</div></div>
+<div class="tw"><table><thead><tr><th>Model</th><th>Particulars</th><th>HSN</th><th>Unit</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">GST</th><th class="r">Amount</th></tr></thead><tbody>
+${q.lines.map((l,i)=>{const m=MODELS[l.m];return `<tr><td><input list="ml" value="${esc(l.m)}" onchange="setM(${i},this.value)" style="width:110px" placeholder="Model"><div class="prev">${m?m.prev.map(p=>`<button onclick="setR(${i},${p[1]})" title="${esc(p[0])}">${inr(p[1])} · ${esc(p[0].split(' ')[0])}</button>`).join(''):''}</div></td><td>${m?m.p:'—'}</td><td>${m?m.hsn:''}</td><td>${m?m.u:''}</td><td class="r"><input type="number" value="${l.q}" min="1" style="width:60px" onchange="q.lines[${i}].q=+this.value;draw()"></td><td class="r"><input type="number" value="${l.r}" style="width:90px" onchange="setR(${i},+this.value)"></td><td class="r">${m?m.gst+'%':''}</td><td class="r">${inr(l.q*l.r)}</td></tr>`}).join('')}
+</tbody></table></div><datalist id="ml">${Object.keys(MODELS).map(m=>`<option value="${m}">`).join('')}</datalist>
+<button class="b s" style="margin-top:8px" onclick="q.lines.push({m:'',q:1,r:0});draw()">+ Add line</button>
+<div style="text-align:right;margin-top:10px">Taxable ${inr(t.t)}<br>CGST ${inr(t.gst/2)} · SGST ${inr(t.gst/2)}<br><b style="font-size:16px">Total ${inr(t.g)}</b></div></div>
+<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="b" onclick="q=null;draw()">Back</button><button class="b" onclick="toast('Prints on the '+q.co+' letterhead')">Print PDF</button><button class="b p" onclick="saveQ()">${q.i!=null?'Save as new revision':'Save quotation'}</button></div></div>`};
+const tot=x=>{let t=0,g=0;x.lines.forEach(l=>{const m=MODELS[l.m];t+=l.q*l.r;g+=l.q*l.r*(m?m.gst:18)/100});return {t,gst:g,g:t+g}};
+function setM(i,v){v=v.toUpperCase();const m=MODELS[v];q.lines[i].m=v;if(m)q.lines[i].r=m.rate;q.cust=$('#qc').value;draw()}
+function setR(i,r){q.lines[i].r=r;q.cust=$('#qc').value;draw()}
+function saveQ(){q.cust=$('#qc').value||'Sample customer';if(q.i!=null){q.rev++;quotes[q.i]=q;toast('Saved. The old version is kept as revision '+(q.rev-1)+'.')}else{q.no=q.co+'/26-27/0'+(42+quotes.length);quotes.unshift(q);toast('Quotation '+q.no+' saved')}delete q.i;q=null;draw()}
+function dupQ(i){const c=JSON.parse(JSON.stringify(quotes[i]));c.no=c.co+'/26-27/0'+(42+quotes.length);c.rev=0;c.on=T;quotes.unshift(c);toast('Duplicated as '+c.no);draw()}
+let synced='';
+V.tally=()=>`<div class="card"><h2>Tally sync</h2><p class="sub">New serials and models go to Tally as stock items. Sales recorded in Tally come back here, and each sold serial starts its warranty from the sale date.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b p" onclick="push()">Push ${units.filter(u=>u.tally==='Pending').length} pending to Tally</button><button class="b" onclick="pull()">Read sales from Tally</button></div>${synced?`<div class="res" style="background:#f0fdf4;border:1px solid #bbf7d0">${synced}</div>`:''}</div>
+<div class="tw"><table><thead><tr><th>Serial</th><th>Model</th><th>Tally status</th></tr></thead><tbody>${units.map(u=>`<tr><td>${u.sn}</td><td>${u.m}</td><td><span class="pill ${u.tally==='Synced'?'g':'a'}">${u.tally}</span></td></tr>`).join('')}</tbody></table></div>`;
+function push(){let n=0;units.forEach(u=>{if(u.tally==='Pending'){u.tally='Synced';n++}});synced=n+' serial'+(n===1?'':'s')+' sent to Tally as stock items (demo).';draw()}
+function pull(){const u=units.find(x=>x.st==='In stock'&&x.tally==='Synced');if(!u){synced='No new sales in Tally since the last read.';draw();return}u.st='Sold';u.cust='Cool Air Traders';u.sold=T;synced=`Tally shows ${u.sn} sold to Cool Air Traders today. Its warranty now runs until ${wEnd(u)||'the model gets a warranty period'}.`;draw()}
+function draw(){$('#tabs').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');$('#view').innerHTML=V[tab]();
+ const s=$('#scan');if(s&&!s.disabled){s.focus();s.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add(s.value)}}}
+ const l=$('#look');if(l)l.oninput=e=>{look=e.target.value;const p=e.target.selectionStart;draw();const n=$('#look');n.focus();n.setSelectionRange(p,p)}}
+</script>
+</body>
+</html>

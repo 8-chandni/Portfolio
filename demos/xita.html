@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xita App · demo with sample data</title>
+<style>
+:root{--acc:#4f46e5;--acc2:#4338ca;--bg:#f5f6fa;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--side:#0f172a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;padding:6px 14px;text-align:center}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 30px)}
+aside{background:var(--side);color:#cbd5e1;padding:16px 10px;position:sticky;top:0;height:100vh}
+.br{display:flex;align-items:center;gap:10px;padding:0 8px 16px;color:#fff;font-weight:700}
+.lg{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#818cf8,#4f46e5);display:grid;place-items:center}
+nav a{display:flex;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;margin:1px 0}nav a:hover{background:#1e293b}nav a.on{background:var(--acc);color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+header h2{margin:0;font-size:18px}
+.b{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:500}.b.p{background:var(--acc);border-color:var(--acc);color:#fff}.b.s{padding:3px 8px;font-size:12.5px}
+.wrap{padding:18px 22px 60px}
+.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
+.kp div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kp small{color:var(--mute)}.kp b{display:block;font-size:24px}
+.kan{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{flex:0 0 240px;background:#eef0f6;border-radius:12px;padding:10px}
+.col h4{margin:0 0 8px;font-size:12px;letter-spacing:.05em;color:var(--mute);display:flex;justify-content:space-between}
+.tk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}
+.tk b{display:block;font-size:13.5px}.tk small{color:var(--mute)}
+.tk .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:#eef2ff;color:#3730a3}
+.hi{background:#fee2e2;color:#991b1b}.md{background:#fef3c7;color:#92400e}.lo{background:#e5e7eb;color:#374151}
+.late{color:#b91c1c;font-weight:600}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f9fafb;font-size:12px;color:var(--mute)}
+.stages{display:flex;gap:3px}.stages span{height:8px;flex:1;border-radius:4px;background:#e5e7eb}.stages span.on{background:var(--acc)}
+.load{display:grid;gap:10px}.load .row{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center}
+.bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+dialog{border:0;border-radius:14px;padding:18px;width:min(420px,94vw)}dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:13px;margin-bottom:10px}dialog input,dialog select{padding:8px;border:1px solid var(--line);border-radius:8px;font-weight:400}
+.mt{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:30}#toast.on{opacity:1}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{display:none}.mt{display:block;width:100%;margin-bottom:12px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}.wrap{padding:14px}header{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo with sample data.</b> Runs in your browser only. People, clients and tasks here are made up.</div>
+<div class="app">
+<aside><div class="br"><div class="lg">X</div>Xita App</div><nav id="nav"></nav></aside>
+<div><header><h2 id="ttl"></h2><button class="b p" onclick="newTask()">+ New task</button></header><div class="wrap"><select class="mt" id="mt" aria-label="Page"></select><div id="view"></div></div></div>
+</div>
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const T=D(0);
+const PEOPLE=[['Asha','#ec4899'],['Rohan','#0ea5e9'],['Meera','#22c55e'],['Dev','#f59e0b'],['Kabir','#8b5cf6']];
+const col=n=>(PEOPLE.find(p=>p[0]===n)||[0,'#64748b'])[1];
+const STAGES=['Brief','Planning','In progress','Review','Delivered'];
+const COLS=['To do','In progress','Review','Done'];
+let clients=[
+ {n:'Sample Bakery',prod:'Website + local SEO',stage:2,owner:'Asha',due:D(6)},
+ {n:'Demo Clinic',prod:'Social media (Pro)',stage:2,owner:'Meera',due:D(3)},
+ {n:'Test Realty',prod:'Lead-gen landing page',stage:3,owner:'Rohan',due:D(1)},
+ {n:'Example School',prod:'Visitor app setup',stage:1,owner:'Dev',due:D(12)},
+ {n:'Placeholder Foods',prod:'Social media (Basic)',stage:4,owner:'Meera',due:D(-2)},
+ {n:'Mock Motors',prod:'Google Ads',stage:0,owner:'Kabir',due:D(9)}];
+let tasks=[
+ {id:1,t:'Homepage copy',c:'Sample Bakery',who:'Asha',due:D(1),p:'hi',s:'In progress'},
+ {id:2,t:'Google Business profile',c:'Sample Bakery',who:'Rohan',due:D(3),p:'md',s:'To do'},
+ {id:3,t:'December reels (4)',c:'Demo Clinic',who:'Meera',due:D(-1),p:'hi',s:'In progress'},
+ {id:4,t:'Form to CRM hookup',c:'Test Realty',who:'Dev',due:T,p:'hi',s:'Review'},
+ {id:5,t:'Kick-off call notes',c:'Example School',who:'Kabir',due:D(2),p:'lo',s:'To do'},
+ {id:6,t:'Monthly report',c:'Placeholder Foods',who:'Meera',due:D(-2),p:'md',s:'Done'},
+ {id:7,t:'Keyword research',c:'Mock Motors',who:'Kabir',due:D(4),p:'md',s:'To do'},
+ {id:8,t:'Festive post designs',c:'Demo Clinic',who:'Asha',due:D(2),p:'md',s:'To do'}];
+let sched=[{t:'Weekly client check-in',who:'Everyone',when:'Mon 10:00'},{t:'Post schedule for the week',who:'Meera',when:'Sat 11:00'},{t:'Invoice run',who:'Rohan',when:'1st of month'}];
+const NAV=[['dash','◧','Overview'],['board','▦','Tasks'],['cli','◎','Clients & stages'],['team','☺','Team workload'],['sch','◷','Schedule']];
+let page='dash';
+function go(p){page=p;draw();scrollTo(0,0)}
+const av=n=>`<span class="av" style="background:${col(n)}" title="${n}">${n[0]}</span>`;
+const dueTx=d=>d<T?`<span class="late">overdue ${d.slice(5)}</span>`:d===T?'<b>today</b>':'due '+d.slice(5);
+const V={};
+V.dash=()=>{const open=tasks.filter(t=>t.s!=='Done');return `<div class="kp"><div><small>Open tasks</small><b>${open.length}</b></div><div><small>Due today</small><b>${open.filter(t=>t.due===T).length}</b></div><div><small>Overdue</small><b style="color:#b91c1c">${open.filter(t=>t.due<T).length}</b></div><div><small>Active clients</small><b>${clients.filter(c=>c.stage<4).length}</b></div></div>
+<div class="tw" style="margin-bottom:14px"><table><thead><tr><th>Client</th><th>Product</th><th>Stage</th><th>Owner</th><th>Due</th></tr></thead><tbody>${clients.map(c=>`<tr><td><b>${c.n}</b></td><td>${c.prod}</td><td><div class="stages">${STAGES.map((s,i)=>`<span class="${i<=c.stage?'on':''}" title="${s}"></span>`).join('')}</div><small>${STAGES[c.stage]}</small></td><td>${av(c.owner)} ${c.owner}</td><td>${c.stage<4?dueTx(c.due):'—'}</td></tr>`).join('')}</tbody></table></div>`};
+V.board=()=>`<div class="kan">${COLS.map(cn=>{const a=tasks.filter(t=>t.s===cn);return `<div class="col"><h4>${cn.toUpperCase()}<span>${a.length}</span></h4>${a.map(t=>`<div class="tk"><b>${esc(t.t)}</b><small>${t.c}</small><div class="r"><span>${av(t.who)} <span class="pill ${t.p}">${{hi:'High',md:'Medium',lo:'Low'}[t.p]}</span></span><small>${dueTx(t.due)}</small></div><div class="r"><select onchange="mvT(${t.id},this.value)" style="font-size:12px;padding:3px;border:1px solid var(--line);border-radius:6px">${COLS.map(x=>`<option ${x===t.s?'selected':''}>${x}</option>`).join('')}</select><button class="b s" onclick="reassign(${t.id})">Delegate</button></div></div>`).join('')}</div>`}).join('')}</div>`;
+function mvT(id,s){tasks.find(t=>t.id===id).s=s;toast('Moved to '+s);draw()}
+function reassign(id){const t=tasks.find(x=>x.id===id);dlg(`<h3 style="margin:0 0 10px">Delegate: ${esc(t.t)}</h3><label>Give to<select id="rw">${PEOPLE.map(p=>`<option ${p[0]===t.who?'selected':''}>${p[0]}</option>`).join('')}</select></label>`,()=>{t.who=$('#rw').value;toast(t.who+' now has this task')})}
+V.cli=()=>`<div class="tw"><table><thead><tr><th>Client</th><th>Product</th><th>Stage</th><th>Open tasks</th><th></th></tr></thead><tbody>${clients.map((c,i)=>`<tr><td><b>${c.n}</b></td><td>${c.prod}</td><td><span class="pill">${STAGES[c.stage]}</span></td><td>${tasks.filter(t=>t.c===c.n&&t.s!=='Done').length}</td><td>${c.stage<4?`<button class="b s" onclick="adv(${i})">Move to ${STAGES[c.stage+1]}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+function adv(i){const c=clients[i];c.stage++;toast(c.n+' moved to '+STAGES[c.stage]);draw()}
+V.team=()=>{const mx=Math.max(...PEOPLE.map(p=>tasks.filter(t=>t.who===p[0]&&t.s!=='Done').length),1);return `<div class="tw" style="padding:16px"><div class="load">${PEOPLE.map(p=>{const n=tasks.filter(t=>t.who===p[0]&&t.s!=='Done').length,l=tasks.filter(t=>t.who===p[0]&&t.s!=='Done'&&t.due<T).length;return `<div class="row"><span>${av(p[0])} ${p[0]}</span><div class="bar"><i style="width:${n/mx*100}%;background:${p[1]}"></i></div><small>${n} open${l?`, <span class="late">${l} late</span>`:''}</small></div>`}).join('')}</div></div>`};
+V.sch=()=>`<div class="tw"><table><thead><tr><th>Recurring task</th><th>Who</th><th>When</th></tr></thead><tbody>${sched.map(s=>`<tr><td>${s.t}</td><td>${s.who}</td><td>${s.when}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--mute)">Recurring tasks are created on the board automatically at their time.</p>`;
+let onOk=null;
+function dlg(h,ok){$('#df').innerHTML=h+`<div style="display:flex;gap:8px;justify-content:flex-end"><button class="b" value="c">Cancel</button><button class="b p" value="ok">Save</button></div>`;onOk=ok;$('#dlg').showModal()}
+$('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue==='ok'&&onOk){onOk();draw()}onOk=null});
+function newTask(){dlg(`<h3 style="margin:0 0 10px">New task</h3><label>Task<input id="nt" value="Client feedback round"></label><label>Client<select id="nc">${clients.map(c=>`<option>${c.n}</option>`).join('')}</select></label><label>Assign to<select id="nw">${PEOPLE.map(p=>`<option>${p[0]}</option>`).join('')}</select></label><label>Due<input type="date" id="nd" value="${D(2)}"></label>`,()=>{tasks.push({id:tasks.length+1,t:$('#nt').value||'New task',c:$('#nc').value,who:$('#nw').value,due:$('#nd').value,p:'md',s:'To do'});toast('Task given to '+$('#nw').value)})}
+function draw(){$('#nav').innerHTML=NAV.map(n=>`<a class="${n[0]===page?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</a>`).join('');$('#mt').innerHTML=NAV.map(n=>`<option value="${n[0]}" ${n[0]===page?'selected':''}>${n[2]}</option>`).join('');$('#ttl').textContent=NAV.find(n=>n[0]===page)[2];$('#view').innerHTML=V[page]()}
+$('#mt').onchange=e=>go(e.target.value);
+draw();
+</script>
+</body>
+</html>

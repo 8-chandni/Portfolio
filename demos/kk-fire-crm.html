@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK Fire CRM · demo with sample data</title>
+<style>
+:root{--red:#dc2626;--red2:#b91c1c;--bg:#f6f7f9;--surface:#fff;--sunk:#f1f3f5;--ink:#14181d;--mute:#5f6b7a;--line:#e3e6ea;--strong:#cfd5dc;--grn:#15803d;--amb:#b45309;--blu:#1d4ed8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;padding:6px 14px;text-align:center}
+#login{min-height:calc(100vh - 30px);display:grid;place-items:center;padding:20px}
+.lc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;width:min(380px,100%);box-shadow:0 10px 30px rgba(20,24,29,.06)}
+.ic{width:48px;height:48px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.lc h1{margin:0;font-size:22px}.lc p{color:var(--mute);margin:2px 0 18px}
+.lc label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:12px}
+.lc input{padding:10px 12px;border:1px solid var(--strong);border-radius:10px;background:var(--sunk)}
+.b{border:1px solid var(--strong);background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;font-weight:500}
+.b.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}.b.p:hover{background:var(--red2)}
+.b.s{padding:4px 9px;font-size:12.5px;border-radius:8px}
+.b.w{width:100%;padding:11px}
+#app{display:none;grid-template-columns:232px 1fr;min-height:calc(100vh - 30px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+.br{display:flex;gap:10px;align-items:center;padding:0 8px 14px;font-weight:700}
+.br .ic{width:34px;height:34px;font-size:17px;border-radius:10px;margin:0}
+nav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--mute);cursor:pointer;margin:1px 0;text-decoration:none}
+nav a:hover{background:var(--sunk);color:var(--ink)}nav a.on{background:#fef2f2;color:var(--red);font-weight:600}
+nav a i{font-style:normal;width:18px;text-align:center}
+nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:0 7px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h2{margin:0;font-size:18px}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select.s{padding:7px 10px;border:1px solid var(--strong);border-radius:10px;background:#fff}
+.wrap{padding:18px 22px 80px;max-width:1240px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:18px}
+.t{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+.t:hover{border-color:var(--strong)}.t .l{color:var(--mute);font-size:12.5px}.t .n{font-size:24px;font-weight:700;margin-top:2px}
+.t.warn .n{color:var(--red)}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{margin:0 0 10px;font-size:15px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.it:first-of-type{border-top:0}.it small{color:var(--mute);display:block}
+.empty{color:var(--mute);padding:8px 0}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:var(--sunk);color:var(--mute)}
+.HOT{background:#fee2e2;color:#b91c1c}.WARM{background:#ffedd5;color:#c2410c}.COLD{background:#dbeafe;color:#1d4ed8}
+.URGENT{background:#7f1d1d;color:#fff}.HIGH{background:#fee2e2;color:#b91c1c}.MEDIUM{background:#fef3c7;color:#92400e}.LOW{background:#f1f5f9;color:#475569}
+.ok{background:#dcfce7;color:#166534}.due{background:#fee2e2;color:#991b1b}.part{background:#fef3c7;color:#92400e}
+.kan{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{flex:0 0 250px;background:var(--sunk);border-radius:14px;padding:10px}
+.col h4{margin:2px 4px 8px;font-size:12px;letter-spacing:.04em;color:var(--mute);display:flex;justify-content:space-between}
+.lead{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.lead b{display:block}.lead small{color:var(--mute)}
+.lead .row{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.lead select{width:100%;padding:5px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;background:#fff}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--sunk);font-size:12px;color:var(--mute);font-weight:600}
+.r{text-align:right}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 220px;padding:8px 11px;border:1px solid var(--strong);border-radius:10px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(440px,94vw)}
+dialog::backdrop{background:rgba(20,24,29,.4)}
+dialog label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:10px}
+dialog input,dialog select,dialog textarea{padding:8px 10px;border:1px solid var(--strong);border-radius:9px;font-weight:400}
+.wa{display:grid;grid-template-columns:240px 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:380px}
+.wa .list a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.wa .list a.on{background:#fef2f2}
+.chat{background:#efeae2;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:8px 11px;border-radius:10px;background:#fff;font-size:13.5px}.msg.me{align-self:flex-end;background:#d9fdd3}
+.mtop{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:30}#toast.on{opacity:1}
+@media(max-width:860px){#app{grid-template-columns:1fr}aside{display:none}.mtop{display:block;width:100%;margin-bottom:12px;padding:9px;border:1px solid var(--strong);border-radius:10px;background:#fff}.wrap{padding:14px 14px 60px}header{padding:10px 14px}.wa{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo with sample data.</b> This copy runs in your browser only. No real leads, customers or payments.</div>
+<section id="login"><div class="lc"><div class="ic">🧯</div><h1>KK Fire CRM</h1><p>Fire Safety Lead, Sales &amp; Refill Management</p>
+<form onsubmit="enter(event)"><label>Email<input value="demo@sample.in" readonly></label><label>Password<input type="password" value="demo-only" readonly></label><button class="b p w">Sign in to the demo</button></form>
+<p style="font-size:12.5px;margin:12px 0 0">The real app is for the internal team only. This demo opens with sample data.</p></div></section>
+<div id="app">
+<aside><div class="br"><div class="ic">🧯</div>KK Fire CRM</div><nav id="nav"></nav></aside>
+<div><header><h2 id="ttl"></h2><div class="hr" id="hr"></div></header><div class="wrap"><select class="mtop" id="mtop" aria-label="Page"></select><div id="view"></div></div></div>
+</div>
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2300)}
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const T=D(0);
+const STAT=['NEW','CONTACTED','QUALIFIED','FOLLOW_UP','SITE_SURVEY_REQUIRED','SITE_SURVEY_SCHEDULED','QUOTATION_PENDING','QUOTATION_SENT','NEGOTIATION','WON','LOST','ON_HOLD'];
+const OUT=['INTERESTED','FOLLOW_UP_AGAIN','QUOTATION_REQUESTED','NEGOTIATING','NO_ANSWER','CONVERTED_TO_ORDER','NOT_INTERESTED'];
+const nice=s=>s.replace(/_/g,' ').toLowerCase().replace(/^./,c=>c.toUpperCase());
+let mine=false;
+let leads=[
+ {id:1,n:'Hotel Riverview',ct:'Facility manager',src:'Website',st:'NEW',pr:'HIGH',tp:'HOT',own:'You',need:'12 ABC extinguishers + hydrant check',on:T},
+ {id:2,n:'Shiv Textiles',ct:'Owner',src:'WhatsApp',st:'CONTACTED',pr:'MEDIUM',tp:'WARM',own:'Ravi',need:'Refill of 20 units',on:D(-1)},
+ {id:3,n:'Little Stars School',ct:'Admin office',src:'Referral',st:'SITE_SURVEY_SCHEDULED',pr:'HIGH',tp:'WARM',own:'You',need:'Full fire audit for new wing',on:D(-3)},
+ {id:4,n:'Galaxy Mall Block B',ct:'Maintenance head',src:'Call',st:'QUOTATION_SENT',pr:'URGENT',tp:'HOT',own:'Ravi',need:'40 CO₂ + signage',on:D(-5)},
+ {id:5,n:'Om Cold Storage',ct:'Partner',src:'IndiaMART',st:'NEGOTIATION',pr:'MEDIUM',tp:'WARM',own:'You',need:'AMC for 2 sites',on:D(-6)},
+ {id:6,n:'Green Leaf Café',ct:'Owner',src:'Walk-in',st:'WON',pr:'LOW',tp:'COLD',own:'Ravi',need:'2 kitchen extinguishers',on:D(-9)},
+ {id:7,n:'Metro Clinic',ct:'Doctor',src:'Website',st:'FOLLOW_UP',pr:'MEDIUM',tp:'COLD',own:'You',need:'Annual service',on:D(-2)},
+ {id:8,n:'Sunrise Apartments',ct:'Society secretary',src:'WhatsApp',st:'QUOTATION_PENDING',pr:'HIGH',tp:'WARM',own:'You',need:'Hose reels for 6 floors',on:D(-1)}];
+let fus=[
+ {id:1,lead:2,due:T,note:'Call back after 4 pm about refill count',done:false},
+ {id:2,lead:7,due:D(-2),note:'Share AMC price list',done:false},
+ {id:3,lead:5,due:T,note:'Final rate for both sites',done:false},
+ {id:4,lead:4,due:D(1),note:'Check if PO is ready',done:false}];
+let quotes=[{no:'QT-2026-118',lead:4,amt:186400,st:'Sent',on:D(-4)},{no:'QT-2026-117',lead:5,amt:72000,st:'Negotiating',on:D(-6)},{no:'QT-2026-115',lead:6,amt:5600,st:'Accepted',on:D(-9)}];
+let orders=[
+ {no:'ORD-5521',c:'Green Leaf Café',ty:'DELIVERY',amt:5600,paid:5600,st:'Delivered',due:D(-7)},
+ {no:'ORD-5524',c:'Prime Auto Parts',ty:'REFILL',amt:9900,paid:4000,st:'In progress',due:T},
+ {no:'ORD-5526',c:'City Care Clinic',ty:'SERVICE',amt:3500,paid:0,st:'Scheduled',due:D(2)},
+ {no:'ORD-5527',c:'Apex Fabricators',ty:'PICKUP',amt:0,paid:0,st:'Picked up',due:T}];
+let pays=[{on:D(-7),no:'ORD-5521',m:'UPI',amt:5600},{on:D(-1),no:'ORD-5524',m:'CASH',amt:4000}];
+let refills=[
+ {id:1,c:'Prime Auto Parts',what:'ABC 6 kg',qty:10,due:T,st:'Due'},
+ {id:2,c:'Shiv Textiles',what:'ABC 9 kg',qty:20,due:D(9),st:'Due'},
+ {id:3,c:'Metro Clinic',what:'CO₂ 4.5 kg',qty:4,due:D(16),st:'Due'},
+ {id:4,c:'Green Leaf Café',what:'K-type 6 L',qty:2,due:D(200),st:'Done'}];
+let surveys=[{lead:3,on:D(1),by:'You',st:'Scheduled'},{lead:1,on:D(3),by:'Ravi',st:'Requested'}];
+const L=id=>leads.find(l=>l.id===id)||{n:'—'};
+const NAV=[['dash','▦','Dashboard'],['leads','◎','Leads'],['fu','☎','Follow-ups'],['quo','≡','Quotations'],['ord','▤','Orders'],['pay','₹','Payments'],['ref','↻','Refills'],['sur','⌖','Site Surveys'],['cust','☺','Customers'],['wa','✆','WhatsApp'],['rep','▥','Reports'],['set','⚙','Settings']];
+let page='dash';
+function enter(e){e.preventDefault();$('#login').style.display='none';$('#app').style.display='grid';draw()}
+function go(p){page=p;draw();scrollTo(0,0)}
+const mineF=l=>!mine||l.own==='You';
+const due=()=>fus.filter(f=>!f.done&&f.due===T&&mineF(L(f.lead))),over=()=>fus.filter(f=>!f.done&&f.due<T&&mineF(L(f.lead)));
+const ins=(t,b)=>`<div class="box"><h3>${t}</h3>${b}</div>`;
+const V={};
+V.dash=()=>{const out=orders.reduce((s,o)=>s+o.amt-o.paid,0),rd=refills.filter(r=>r.st==='Due'&&r.due===T),rm=refills.filter(r=>r.st==='Due'&&r.due.slice(0,7)===T.slice(0,7));
+return `<div class="note">1 enquiry from the website form didn't become a lead because the same phone number is already on <b>Hotel Riverview</b>. It was added to that lead's history instead.</div>
+<div class="tiles">${[['New leads today',leads.filter(l=>l.on===T&&mineF(l)).length,'leads'],['Follow-ups due today',due().length,'fu'],['Overdue follow-ups',over().length,'fu',1],['Orders today',orders.filter(o=>o.due===T).length,'ord'],['Orders in progress',orders.filter(o=>o.st==='In progress').length,'ord'],['Orders due',orders.filter(o=>o.st==='Scheduled').length,'ord'],['Outstanding',inr(out),'pay',out>0],['Refills due today',rd.length,'ref'],['Refills due this month',rm.length,'ref']].map(t=>`<div class="t ${t[3]?'warn':''}" onclick="go('${t[2]}')"><div class="l">${t[0]}</div><div class="n">${t[1]}</div></div>`).join('')}</div>
+<div class="cols">${ins("Today's follow-ups",due().concat(over()).map(f=>`<div class="it"><div><b>${L(f.lead).n}</b><small>${f.note}${f.due<T?' · overdue':''}</small></div><button class="b s" onclick="logFu(${f.id})">Log call</button></div>`).join('')||'<div class="empty">Nothing due today.</div>')}
+${ins('Refills due',refills.filter(r=>r.st==='Due').slice(0,3).map(r=>`<div class="it"><div><b>${r.c}</b><small>${r.qty} × ${r.what} · due ${r.due}</small></div><span class="tag ${r.due<=T?'due':''}">${r.due<=T?'Due now':'Upcoming'}</span></div>`).join(''))}
+${ins('Payment attention',orders.filter(o=>o.amt>o.paid).map(o=>`<div class="it"><div><b>${o.c}</b><small>${o.no} · ${inr(o.amt-o.paid)} left</small></div><button class="b s" onclick="payO('${o.no}')">Record</button></div>`).join('')||'<div class="empty">Everything is paid.</div>')}</div>`};
+V.leads=()=>{const cols=['NEW','CONTACTED','FOLLOW_UP','SITE_SURVEY_SCHEDULED','QUOTATION_SENT','NEGOTIATION','WON','LOST'];
+return `<p style="color:var(--mute);margin:0 0 12px">Pipeline view. Change a lead's status to move it. Columns for the other statuses (qualified, survey required, quotation pending, on hold) are in the list view of the real app.</p><div class="kan">${cols.map(c=>{const a=leads.filter(l=>mineF(l)&&(l.st===c||(c==='FOLLOW_UP'&&['QUALIFIED','ON_HOLD'].includes(l.st))||(c==='SITE_SURVEY_SCHEDULED'&&l.st==='SITE_SURVEY_REQUIRED')||(c==='QUOTATION_SENT'&&l.st==='QUOTATION_PENDING')));
+return `<div class="col"><h4>${nice(c)}<span>${a.length}</span></h4>${a.map(l=>`<div class="lead"><b>${esc(l.n)}</b><small>${esc(l.need)}</small><div class="row"><span class="tag ${l.tp}">${l.tp}</span><span class="tag ${l.pr}">${l.pr}</span><span class="tag">${l.src}</span><span class="tag">${l.own}</span></div><select onchange="mv(${l.id},this.value)" aria-label="Status">${STAT.map(s=>`<option value="${s}" ${s===l.st?'selected':''}>${nice(s)}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`};
+function mv(id,s){const l=leads.find(x=>x.id===id);l.st=s;if(s==='SITE_SURVEY_SCHEDULED'&&!surveys.some(v=>v.lead===id))surveys.push({lead:id,on:D(2),by:l.own,st:'Scheduled'});if(s==='WON'){orders.unshift({no:'ORD-'+(5530+orders.length),c:l.n,ty:'DELIVERY',amt:12000,paid:0,st:'Scheduled',due:D(3)});toast('Won! An order was created for '+l.n)}else toast(l.n+' moved to '+nice(s));draw()}
+V.fu=()=>tbl(['Lead','Due','Note','Status',''],fus.filter(f=>mineF(L(f.lead))).sort((a,b)=>a.due<b.due?-1:1).map(f=>[`<b>${L(f.lead).n}</b>`,f.due,f.note,f.done?`<span class="tag ok">${nice(f.out)}</span>`:`<span class="tag ${f.due<T?'due':''}">${f.due<T?'Overdue':f.due===T?'Today':'Upcoming'}</span>`,f.done?'':`<button class="b s" onclick="logFu(${f.id})">Log call</button>`]));
+function logFu(id){const f=fus.find(x=>x.id===id);dlg(`<h3 style="margin:0 0 12px">Log call: ${L(f.lead).n}</h3><label>Outcome<select id="o">${OUT.map(o=>`<option value="${o}">${nice(o)}</option>`).join('')}</select></label><label>Next follow-up<input type="date" id="nd" value="${D(2)}"></label><label>Note<textarea id="nt" rows="2"></textarea></label>`,()=>{const o=$('#o').value;f.done=true;f.out=o;const l=L(f.lead);
+ if(o==='CONVERTED_TO_ORDER'){l.st='WON';orders.unshift({no:'ORD-'+(5530+orders.length),c:l.n,ty:'REFILL',amt:8000,paid:0,st:'Scheduled',due:D(2)})}else if(o==='NOT_INTERESTED')l.st='LOST';else{if(o==='QUOTATION_REQUESTED')l.st='QUOTATION_PENDING';if(o==='NEGOTIATING')l.st='NEGOTIATION';fus.push({id:fus.length+1,lead:f.lead,due:$('#nd').value,note:$('#nt').value||'Follow up again',done:false})}toast('Call logged: '+nice(o))})}
+V.quo=()=>`<div class="tools"><button class="b p" onclick="newQ()">+ New quotation</button></div>`+tbl(['Quotation','Lead','Date','Amount','Status',''],quotes.map(q=>[q.no,L(q.lead).n,q.on,`<span class="r">${inr(q.amt)}</span>`,`<span class="tag ${q.st==='Accepted'?'ok':''}">${q.st}</span>`,`<button class="b s" onclick="toast('Opens the PDF with CGST and SGST split')">PDF</button> <button class="b s" onclick="toast('Shares the PDF on WhatsApp')">Send</button>`]));
+function newQ(){const l=leads.find(x=>x.st==='QUOTATION_PENDING')||leads[0];quotes.unshift({no:'QT-2026-'+(119+quotes.length),lead:l.id,amt:48500,st:'Draft',on:T});l.st='QUOTATION_SENT';toast('Quotation drafted for '+l.n);draw()}
+V.ord=()=>`<div class="tools"><button class="b p" onclick="addOrder()">+ Add order</button></div>`+tbl(['Order','Customer','Type','Due','Amount','Paid','Status',''],orders.map(o=>[o.no,o.c,`<span class="tag">${o.ty}</span>`,o.due,inr(o.amt),inr(o.paid),o.st,o.st!=='Delivered'?`<button class="b s" onclick="doneO('${o.no}')">Mark done</button>`:'']));
+function doneO(n){orders.find(o=>o.no===n).st='Delivered';toast(n+' done');draw()}
+function addOrder(){orders.unshift({no:'ORD-'+(5530+orders.length),c:'Walk-in customer',ty:'REFILL',amt:2400,paid:0,st:'Scheduled',due:D(1)});toast('Order added');draw()}
+V.pay=()=>{const out=orders.filter(o=>o.amt>o.paid);return `<div class="cols" style="margin-bottom:14px">${ins('Outstanding',out.map(o=>`<div class="it"><div><b>${o.c}</b><small>${o.no}</small></div><div>${inr(o.amt-o.paid)} <button class="b s" onclick="payO('${o.no}')">Record</button></div></div>`).join('')||'<div class="empty">Everything is paid.</div>')}</div>`+tbl(['Date','Order','Mode','Amount'],pays.map(p=>[p.on,p.no,`<span class="tag">${p.m.replace('_',' ')}</span>`,inr(p.amt)]))};
+function payO(n){const o=orders.find(x=>x.no===n);dlg(`<h3 style="margin:0 0 12px">Record payment · ${n}</h3><label>Amount<input id="pa" type="number" value="${o.amt-o.paid}"></label><label>Mode<select id="pm">${['CASH','UPI','BANK_TRANSFER','CHEQUE','CARD','RAZORPAY'].map(m=>`<option>${m}</option>`).join('')}</select></label>`,()=>{const a=Math.min(+$('#pa').value||0,o.amt-o.paid);o.paid+=a;pays.unshift({on:T,no:n,m:$('#pm').value,amt:a});toast(inr(a)+' recorded')})}
+V.ref=()=>tbl(['Customer','Extinguisher','Qty','Due','Status',''],refills.map(r=>[`<b>${r.c}</b>`,r.what,r.qty,r.due,`<span class="tag ${r.st==='Done'?'ok':r.due<=T?'due':''}">${r.st==='Done'?'Refilled':r.due<=T?'Due now':'Upcoming'}</span>`,r.st==='Due'?`<button class="b s" onclick="refill(${r.id},true)">All refilled</button> <button class="b s" onclick="refill(${r.id},false)">Partial</button>`:'']));
+function refill(id,all){const r=refills.find(x=>x.id===id);if(all){r.st='Done';toast('Refilled. Next cycle set for one year.');draw();return}
+dlg(`<h3 style="margin:0 0 12px">Partial refill · ${r.c}</h3><p style="color:var(--mute);margin:0 0 10px">The group is split in two: the refilled units start a new one-year cycle, and the rest stay due.</p><label>How many were refilled today?<input id="pq" type="number" min="1" max="${r.qty-1}" value="${Math.ceil(r.qty/2)}"></label>`,()=>{const n=Math.max(1,Math.min(r.qty-1,+$('#pq').value||1));r.qty-=n;refills.push({id:refills.length+1,c:r.c,what:r.what,qty:n,due:D(365),st:'Due'});toast('Split: '+n+' refilled, '+r.qty+' still due')})}
+V.sur=()=>tbl(['Lead','Date','Surveyor','Status',''],surveys.map((s,i)=>[`<b>${L(s.lead).n}</b>`,s.on,s.by,s.st,s.st!=='Done'?`<button class="b s" onclick="surv(${i})">Complete</button>`:'']));
+function surv(i){const s=surveys[i];s.st='Done';const l=L(s.lead);l.st='QUOTATION_PENDING';toast('Survey done. '+l.n+' is ready for a quotation.');draw()}
+V.cust=()=>tbl(['Customer','Orders','Extinguishers on refill','Last order'],[...new Set(orders.map(o=>o.c).concat(refills.map(r=>r.c)))].map(c=>[`<b>${c}</b>`,orders.filter(o=>o.c===c).length,refills.filter(r=>r.c===c).reduce((s,r)=>s+r.qty,0),(orders.find(o=>o.c===c)||{}).due||'—']));
+let wc=0;const chats=[['Shiv Textiles',[['Hi, we need refill for 20 extinguishers',0],['Sure. Can we visit on Saturday at 11?',1],['Yes ok',0]]],['Hotel Riverview',[['Please send rates for ABC 6 kg',0],['Sharing the quotation PDF now.',1]]],['Metro Clinic',[['When is our refill due?',0]]]];
+V.wa=()=>`<div class="wa"><div class="list">${chats.map((c,i)=>`<a class="${i===wc?'on':''}" onclick="wc=${i};draw()"><b>${c[0]}</b><br><small style="color:var(--mute)">${c[1][c[1].length-1][0].slice(0,34)}</small></a>`).join('')}</div><div class="chat">${chats[wc][1].map(m=>`<div class="msg ${m[1]?'me':''}">${esc(m[0])}</div>`).join('')}<div style="margin-top:auto;display:flex;gap:6px"><input id="wm" placeholder="Type a reply…" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--strong)"><button class="b p" onclick="sendW()">Send</button></div></div></div><p style="color:var(--mute);font-size:12.5px">In the real app these chats come from the WhatsApp Business number, and new numbers become leads.</p>`;
+function sendW(){const v=$('#wm').value.trim();if(!v)return;chats[wc][1].push([v,1]);draw()}
+V.rep=()=>{const won=leads.filter(l=>l.st==='WON').length;return `<div class="tiles">${[['Leads this month',leads.length],['Won',won],['Conversion',Math.round(won/leads.length*100)+'%'],['Collected',inr(pays.reduce((s,p)=>s+p.amt,0))]].map(t=>`<div class="t"><div class="l">${t[0]}</div><div class="n">${t[1]}</div></div>`).join('')}</div>`+tbl(['Source','Leads','Won'],['Website','WhatsApp','Referral','Call','IndiaMART','Walk-in'].map(s=>[s,leads.filter(l=>l.src===s).length,leads.filter(l=>l.src===s&&l.st==='WON').length]))};
+V.set=()=>ins('Settings','<div class="it"><div><b>Team</b><small>Admin and sales logins, each sees their own leads</small></div></div><div class="it"><div><b>GST</b><small>CGST + SGST inside the state, IGST outside</small></div></div><div class="it"><div><b>Refill cycle</b><small>12 months by default</small></div></div><div class="it"><div><b>Website enquiry form</b><small>Duplicates by phone are merged into the existing lead</small></div></div>');
+function tbl(h,rows){return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="empty">Nothing here.</td></tr>`}</tbody></table></div>`}
+let onOk=null;
+function dlg(html,ok){$('#df').innerHTML=html+`<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="b" value="c">Cancel</button><button class="b p" value="ok">Save</button></div>`;onOk=ok;$('#dlg').showModal()}
+$('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue==='ok'&&onOk){onOk();draw()}onOk=null});
+function addLead(){dlg(`<h3 style="margin:0 0 12px">Add lead</h3><label>Name<input id="ln" value="New Hospital Wing"></label><label>Need<input id="lq" value="Fire audit + 10 extinguishers"></label><label>Temperature<select id="lt"><option>HOT</option><option selected>WARM</option><option>COLD</option></select></label>`,()=>{leads.unshift({id:leads.length+1,n:$('#ln').value,ct:'',src:'Call',st:'NEW',pr:'MEDIUM',tp:$('#lt').value,own:'You',need:$('#lq').value,on:T});fus.push({id:fus.length+1,lead:leads.length,due:T,note:'First call',done:false});toast('Lead added with a follow-up for today')})}
+function draw(){const nm=NAV.find(n=>n[0]===page)[2],cnt={fu:due().length+over().length,ref:refills.filter(r=>r.st==='Due'&&r.due<=T).length};
+$('#nav').innerHTML=NAV.map(n=>`<a class="${n[0]===page?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}${cnt[n[0]]?`<span class="cnt">${cnt[n[0]]}</span>`:''}</a>`).join('');
+$('#mtop').innerHTML=NAV.map(n=>`<option value="${n[0]}" ${n[0]===page?'selected':''}>${n[2]}</option>`).join('');
+$('#ttl').textContent=nm;$('#hr').innerHTML=`<select class="s" onchange="mine=this.value==='m';draw()"><option value="e" ${mine?'':'selected'}>Everyone</option><option value="m" ${mine?'selected':''}>Mine</option></select><button class="b" onclick="addLead()">Add lead</button><button class="b p" onclick="addOrder();go('ord')">Add order</button>`;
+$('#view').innerHTML=V[page]()}
+$('#mtop').onchange=e=>go(e.target.value);
+</script>
+</body>
+</html>

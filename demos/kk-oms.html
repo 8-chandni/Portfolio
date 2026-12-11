@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK OMS · demo with sample data</title>
+<style>
+:root{--side:#134e4e;--acc:#0f766e;--acc2:#14b8a6;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--red:#dc2626;--grn:#16a34a;--amb:#d97706}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;padding:6px 14px;text-align:center}
+.demo b{font-weight:700}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 30px)}
+aside{background:var(--side);color:#d1fae5;padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 14px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--side);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;color:#fff;font-size:15px}.brand small{color:#99d5cc;font-size:12px}
+.opslab{font-size:10.5px;letter-spacing:.12em;color:#7cc7bc;margin:6px 8px}
+.ops{width:100%;margin:0 0 12px;padding:8px;border-radius:8px;border:1px solid #2a6d6b;background:#0e3f3f;color:#fff}
+nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:#d1fae5;text-decoration:none;cursor:pointer;margin:1px 0}
+nav a:hover{background:#1a5e5d}nav a.on{background:var(--acc);color:#fff;font-weight:600}
+.main{padding:0 0 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}
+.who{display:flex;gap:8px;align-items:center}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#ccfbf1;color:#115e59;font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.s{padding:4px 9px;font-size:12.5px}
+.wrap{padding:18px 22px;max-width:1200px}
+.sub{color:var(--mute);margin:-2px 0 16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.quick .btn{background:#f0fdfa;border-color:#99f6e4}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.stat .l{color:var(--mute);font-size:12.5px}.stat .n{font-size:26px;font-weight:700;margin-top:2px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.sec h2{font-size:16px;margin:0}.sec a{color:var(--acc);cursor:pointer;font-weight:600;font-size:13px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f1f5f9;font-size:12px;color:#334155;font-weight:600}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.pg{background:#dcfce7;color:#166534}.pr{background:#fee2e2;color:#991b1b}.pa{background:#fef3c7;color:#92400e}.pb{background:#dbeafe;color:#1e40af}.px{background:#f1f5f9;color:#334155}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tools input,.tools select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tools input[type=search]{flex:1 1 220px}
+form.rec{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:grid;gap:4px;font-size:12.5px;color:#334155;font-weight:600}
+label input,label select,label textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-weight:400}
+.prod{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.prod button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;text-align:left;cursor:pointer}
+.prod button.on{border-color:var(--acc);background:#f0fdfa;box-shadow:0 0 0 2px #99f6e4}
+.prod small{display:block;color:var(--mute);font-size:11.5px}
+.acctabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.acctabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.acctabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#f1f5f9;border-radius:8px;padding:5px 9px;font-size:12.5px}
+.bottom{display:none}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.hide{display:none!important}
+@media (max-width:820px){
+ .shell{grid-template-columns:1fr}aside{display:none}
+ header{padding:10px 14px}.wrap{padding:14px}
+ .mops{display:block!important}
+ .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+ .bottom a{text-align:center;padding:8px 2px 10px;font-size:11px;color:var(--mute);cursor:pointer}
+ .bottom a.on{color:var(--acc);font-weight:700}.bottom a span{display:block;font-size:18px}
+ .stat .n{font-size:22px}
+}
+.mops{display:none;margin:0 0 12px;width:100%;padding:9px;border-radius:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo with sample data.</b> This copy runs in your browser only. Nothing here is a real customer or order.</div>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="logo">KK</div><div><b>KK OMS</b><small>KK Enterprises</small></div></div>
+ <div class="opslab">OPERATIONS</div>
+ <select class="ops" id="ops" aria-label="Operations"><option value="cyl">Cylinder Operations</option><option value="fire">Fire Safety Operations</option><option value="dry">Dry Ice Operations</option></select>
+ <nav id="nav"></nav>
+</aside>
+<div class="main">
+ <header><h1 id="ttl">Dashboard</h1><div class="who"><span class="badge">Admin</span><button class="btn s" onclick="toast('Sign out is off in the demo')">Sign out</button></div></header>
+ <div class="wrap">
+  <select class="mops" id="mops" aria-label="Operations"><option value="cyl">Cylinder Operations</option><option value="fire">Fire Safety Operations</option><option value="dry">Dry Ice Operations</option></select>
+  <div id="view"></div>
+ </div>
+</div>
+</div>
+<div class="bottom" id="bottom"></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const today=new Date().toISOString().slice(0,10);
+const GASES=['Oxygen','Nitrogen','Argon','Carbon Dioxide','Hydrogen','Mix'];
+const CUST=['Apex Fabricators','Sunrise Hospital','Metro Welding Works','Green Valley Labs','Royal Engineering','City Care Clinic','Prime Auto Parts'];
+const SUPP=['Northgas Supplies','Western Air Products'];
+// cylinders: status = filled|empty, loc = godown|customer|supplier
+const cyl=[];let k=1001;
+GASES.forEach((g,gi)=>{const n=[14,10,6,8,3,4][gi];for(let i=0;i<n;i++){const r=i%5;cyl.push({no:'KK-'+(k++),gas:g,cap:g==='Hydrogen'?'7 m³':(i%3?'7 m³':'47 L'),status:r<2?'filled':'empty',loc:r<2?'godown':r<4?'customer':'supplier',held:r===2||r===3?CUST[(i+gi)%CUST.length]:r===4?SUPP[i%2]:'',reg:'2026-0'+(1+(i%9))+'-1'+(i%9),active:true})}});
+let mv=[
+ {doc:'SDP20260412',type:'Delivery',date:today,party:'Apex Fabricators',n:4,rate:350,by:'Office'},
+ {doc:'COL20260388',type:'Collection',date:today,party:'Sunrise Hospital',n:6,rate:0,by:'Driver 2'},
+ {doc:'SUP20260071',type:'Sent to supplier',date:today,party:'Northgas Supplies',n:8,rate:0,by:'Office'},
+ {doc:'SDP20260409',type:'Delivery',date:'2026-12-10',party:'Metro Welding Works',n:3,rate:420,by:'Office'},
+ {doc:'RCV20260066',type:'Received from supplier',date:'2026-12-10',party:'Western Air Products',n:10,rate:0,by:'Godown'},
+ {doc:'SDP20260401',type:'Delivery',date:'2026-12-09',party:'Green Valley Labs',n:2,rate:900,by:'Office'}];
+let dry=[
+ {id:'DI20261201',c:'Fresh Frozen Foods',place:'Naroda',p:'Dry ice pellets',q:25,amt:1500,paid:false,st:'Pending',chk:false},
+ {id:'DI20261202',c:'Sunrise Hospital',place:'Satellite',p:'Dry ice blocks',q:40,amt:2600,paid:true,st:'Packed',chk:false},
+ {id:'DI20261203',c:'Cool Bites Catering',place:'Vastrapur',p:'Dry ice pellets',q:10,amt:650,paid:false,st:'Confirmed',chk:true},
+ {id:'DI20261204',c:'Green Valley Labs',place:'Changodar',p:'Dry ice blocks',q:60,amt:3900,paid:false,st:'Dispatched',chk:false},
+ {id:'DI20261205',c:'Event Fog Co.',place:'Bopal',p:'Dry ice pellets',q:15,amt:975,paid:true,st:'Delivered',chk:false},
+ {id:'DI20261206',c:'Prime Auto Parts',place:'Sanand',p:'Dry ice blocks',q:30,amt:1950,paid:false,st:'Pending',chk:false}];
+let fire=[
+ {doc:'FS20260211',date:today,c:'City Care Clinic',p:'ABC 6 kg refill ×4',v:2400,st:'Refill pending'},
+ {doc:'FS20260210',date:today,c:'Royal Engineering',p:'CO₂ 4.5 kg new ×2',v:9800,st:'Delivery pending'},
+ {doc:'FS20260207',date:'2026-12-10',c:'Apex Fabricators',p:'Annual service ×12',v:6000,st:'Completed'},
+ {doc:'FS20260204',date:'2026-12-09',c:'Prime Auto Parts',p:'ABC 9 kg refill ×6',v:4500,st:'Follow-up due'}];
+const NAV={
+ cyl:[['dash','📊','Dashboard'],['mov','🔄','Movements'],['inv','📦','Inventory'],['cyl','🛢️','Cylinders'],['mas','🗂️','Masters'],['invset','🧾','Invoice Setup'],['fire','🧯','Fire'],['dryc','🧊','Dry Ice'],['docs','📁','Documents'],['acc','📚','Accounting'],['rep','📄','Reports'],['staff','👥','Staff Accounts'],['audit','🧾','Audit Log']],
+ fire:[['fdash','📊','Dashboard'],['fcust','👥','Customers'],['fprod','📦','Products'],['fall','📒','All Orders'],['fpend','⏳','Pending Orders'],['frefill','🔁','Refills Pending'],['fdel','🚚','Deliveries Pending'],['ffol','📞','Follow-ups Due']],
+ dry:[['ddash','📊','Dashboard'],['dprod','📦','Products'],['dinv','🏬','Inventory'],['dstaff','👥','Staff']]};
+const BOTTOM={cyl:[['dash','🏠','Home'],['rec','➕','Record'],['mov','🔄','Movements'],['inv','📦','Inventory'],['rep','📄','Reports']],fire:[['fdash','🏠','Home'],['fall','📒','Orders'],['frefill','🔁','Refills'],['fdel','🚚','Deliveries'],['ffol','📞','Follow-ups']],dry:[['ddash','🏠','Home'],['dprod','📦','Products'],['dinv','🏬','Inventory'],['dstaff','👥','Staff'],['ddash','🧊','Orders']]};
+let ops='cyl',page='dash';
+function go(p){page=p;draw();scrollTo(0,0)}
+function setOps(o){ops=o;$('#ops').value=o;$('#mops').value=o;page=NAV[o][0][0];draw()}
+$('#ops').onchange=e=>setOps(e.target.value);$('#mops').onchange=e=>setOps(e.target.value);
+function count(f){return cyl.filter(c=>c.active&&f(c)).length}
+function gasRow(g){const f=c=>c.gas===g&&c.active;return [count(c=>f(c)&&c.loc==='godown'&&c.status==='filled'),count(c=>f(c)&&c.loc==='godown'&&c.status==='empty'),count(c=>f(c)&&c.loc==='customer'),count(c=>f(c)&&c.loc==='supplier'),count(f)]}
+function tbl(h,rows){return '<div class="tw"><table><thead><tr>'+h.map(x=>'<th'+(x[1]?' class="r"':'')+'>'+x[0]+'</th>').join('')+'</tr></thead><tbody>'+(rows.join('')||'<tr><td colspan="'+h.length+'" style="color:#64748b">Nothing here yet.</td></tr>')+'</tbody></table></div>'}
+const V={};
+V.dash=()=>{const t=mv.filter(m=>m.date===today),act=ty=>{const a=t.filter(m=>m.type===ty);return a.reduce((s,m)=>s+m.n,0)+' cylinders in '+a.length+' movements'};
+return `<p class="sub">Industrial gas cylinders: stock, movements, invoices and reports.</p>
+<div class="quick"><button class="btn" onclick="rec('Delivery')">🚚 Deliver</button><button class="btn" onclick="rec('Collection')">📥 Collect</button><button class="btn" onclick="rec('Sent to supplier')">📤 To supplier</button><button class="btn" onclick="rec('Received from supplier')">♻️ From supplier</button><button class="btn p" onclick="rec('Delivery')">Record movement →</button></div>
+<div class="grid">${[['🟢 Filled in godown',count(c=>c.loc==='godown'&&c.status==='filled')],['🔴 Empty in godown',count(c=>c.loc==='godown'&&c.status==='empty')],['With customers',count(c=>c.loc==='customer')],['At suppliers',count(c=>c.loc==='supplier')],['Total cylinders',count(()=>1)]].map(s=>`<div class="card stat"><div class="l">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div>
+<div class="sec"><h2>Today's activities</h2></div>
+<div class="grid">${['Delivery','Collection','Sent to supplier','Received from supplier'].map(x=>`<div class="card"><b>${x}</b><div style="color:#64748b;font-size:13px">${act(x)}</div></div>`).join('')}</div>
+<div class="sec"><h2>Gas-wise inventory</h2><a onclick="go('inv')">Full inventory →</a></div>
+${tbl([['Gas type'],['Godown (filled)',1],['Godown (empty)',1],['With customers',1],['At suppliers',1],['Total',1]],GASES.map(g=>'<tr><td>'+g+'</td>'+gasRow(g).map(n=>'<td class="r">'+n+'</td>').join('')+'</tr>'))}`};
+let q='';
+V.mov=()=>{const rows=mv.filter(m=>(m.doc+m.party+m.type).toLowerCase().includes(q.toLowerCase())).map((m,i)=>{const tx=m.n*m.rate,g=tx*.09;return `<tr><td>${m.doc}</td><td><span class="pill ${m.type==='Delivery'?'pb':m.type==='Collection'?'pg':'px'}">${m.type}</span></td><td>${m.date}</td><td>${esc(m.party)}</td><td class="r">${m.n}</td><td>${m.rate?inr(m.rate)+' · per cyl':'—'}</td><td class="r">${tx?inr(tx):'—'}</td><td class="r">${tx?inr(g):'—'}</td><td class="r">${tx?inr(g):'—'}</td><td class="r">—</td><td class="r">${tx?inr(tx+2*g):'—'}</td><td>${m.by}</td><td><button class="btn s" onclick="toast('Edit opens the same form')">Edit</button> <button class="btn s" onclick="delMv('${m.doc}')">Delete</button></td></tr>`});
+return `<div class="tools"><input type="search" id="q" placeholder="Search document, party or type…" value="${esc(q)}"><button class="btn" onclick="toast('Opens every invoice as a PDF list')">🧾 All Invoices</button><button class="btn p" onclick="rec('Delivery')">➕ Record movement</button></div>`+tbl([['Document'],['Type'],['Date'],['Party'],['Cylinders',1],['Rate · basis'],['Taxable',1],['CGST',1],['SGST',1],['IGST',1],['Total',1],['Recorded by'],['Actions']],rows)};
+function delMv(d){mv=mv.filter(m=>m.doc!==d);toast('Movement deleted (demo only)');draw()}
+let prod='cyl',mtype='Delivery';
+function rec(t){mtype=t;go('rec')}
+V.rec=()=>{const parties=mtype.includes('supplier')?SUPP:CUST;const need=mtype==='Delivery'?c=>c.loc==='godown'&&c.status==='filled':mtype==='Collection'?c=>c.loc==='customer':mtype==='Sent to supplier'?c=>c.loc==='godown'&&c.status==='empty':c=>c.loc==='supplier';
+const avail=cyl.filter(c=>c.active&&need(c));
+return `<div class="prod">${[['cyl','🛢️ Cylinder','Numbered cylinders, KK series'],['fire','🧯 Fire','F series'],['dry','🧊 Dry Ice','KK series']].map(p=>`<button class="${prod===p[0]?'on':''}" onclick="prod='${p[0]}';draw()">${p[1]}<small>${p[2]}</small></button>`).join('')}</div>
+<div class="card"><form class="rec" onsubmit="saveRec(event)">
+<label>Movement type<select id="mt" onchange="mtype=this.value;draw()">${['Delivery','Collection','Sent to supplier','Received from supplier'].map(t=>`<option ${t===mtype?'selected':''}>${t}</option>`).join('')}</select></label>
+<label>${mtype.includes('supplier')?'Supplier':'Customer'} <span style="font-weight:400;color:#0f766e;cursor:pointer" onclick="toast('Adds a new party to Masters')">+ Add</span><select id="pt">${parties.map(p=>`<option>${p}</option>`).join('')}</select></label>
+<label>Vehicle number <span style="font-weight:400;color:#0f766e;cursor:pointer" onclick="toast('Adds a vehicle to Masters')">+ Add vehicle</span><select><option>GJ-01-AB-1234</option><option>GJ-01-CD-5678</option></select></label>
+<label>Invoice / challan no<input placeholder="Auto from KK series"></label>
+<label>Date and time<input type="datetime-local" value="${today}T10:30"></label>
+<label>Rate per cylinder (₹)<input id="rt" type="number" value="${mtype==='Delivery'?350:0}"></label>
+<label>Freight amount (₹)<input type="number" value="0"></label>
+<label>Freight GST %<select><option>18</option><option>12</option><option>5</option></select></label>
+<label style="grid-column:1/-1">Cylinders (${avail.length} available)<div class="chips" id="pick">${avail.slice(0,24).map(c=>`<span><input type="checkbox" value="${c.no}" id="c${c.no}"> <label for="c${c.no}" style="display:inline;font-weight:400">${c.no} · ${c.gas}</label></span>`).join('')||'<span>No cylinders in that state right now.</span>'}</div></label>
+<label style="grid-column:1/-1">Notes<textarea rows="2"></textarea></label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" checked> Use the default KK invoice series</label>
+<div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" onclick="go('dash')">Cancel</button><button class="btn p">Record ${mtype.toLowerCase()}</button></div>
+</form></div>`};
+function saveRec(e){e.preventDefault();const picked=[...document.querySelectorAll('#pick input:checked')].map(i=>i.value);if(!picked.length){toast('Tick at least one cylinder');return}
+const party=$('#pt').value;picked.forEach(no=>{const c=cyl.find(x=>x.no===no);if(mtype==='Delivery'){c.loc='customer';c.held=party}else if(mtype==='Collection'){c.loc='godown';c.status='empty';c.held=''}else if(mtype==='Sent to supplier'){c.loc='supplier';c.held=party}else{c.loc='godown';c.status='filled';c.held=''}});
+const pre={Delivery:'SDP',Collection:'COL','Sent to supplier':'SUP','Received from supplier':'RCV'}[mtype];mv.unshift({doc:pre+'2026'+(1000+mv.length*7),type:mtype,date:today,party,n:picked.length,rate:+$('#rt').value||0,by:'You (demo)'});toast(mtype+' recorded: '+picked.length+' cylinders');go('dash')}
+V.inv=()=>`<div class="grid">${[['Cylinder-wise','Every numbered cylinder and where it is now','cyl'],['Gas-wise','Filled, empty, out and total for each gas','dash'],['Capacity-wise','47 L and 7 m³ stock side by side','cap'],['Customer stock','How many cylinders each customer is holding','cust']].map(c=>`<div class="card"><b>${c[0]}</b><p style="color:#64748b;margin:4px 0 10px">${c[1]}</p><a style="color:#0f766e;font-weight:600;cursor:pointer" onclick="go('${c[2]}')">View details →</a></div>`).join('')}</div><a style="color:#0f766e;font-weight:600;cursor:pointer" onclick="go('cyl')">Cylinder registry →</a>`;
+V.cap=()=>tbl([['Capacity'],['In godown',1],['With customers',1],['At suppliers',1]],['47 L','7 m³'].map(cp=>`<tr><td>${cp}</td><td class="r">${count(c=>c.cap===cp&&c.loc==='godown')}</td><td class="r">${count(c=>c.cap===cp&&c.loc==='customer')}</td><td class="r">${count(c=>c.cap===cp&&c.loc==='supplier')}</td></tr>`));
+V.cust=()=>tbl([['Customer'],['Cylinders held',1],['Gases']],CUST.map(p=>{const h=cyl.filter(c=>c.held===p);return `<tr><td>${p}</td><td class="r">${h.length}</td><td>${[...new Set(h.map(c=>c.gas))].join(', ')||'—'}</td></tr>`}));
+let gf='';
+V.cyl=()=>`<div class="tools"><button class="btn p" onclick="regCyl()">➕ Register cylinder</button><select onchange="gf=this.value;draw()"><option value="">Gas &amp; Capacity: all</option>${GASES.map(g=>`<option ${gf===g?'selected':''}>${g}</option>`).join('')}</select></div>`+tbl([['Number'],['Gas'],['Capacity'],['Status'],['Location'],['Held by'],['Registered'],['Actions']],cyl.filter(c=>!gf||c.gas===gf).map(c=>`<tr style="${c.active?'':'opacity:.5'}"><td><b>${c.no}</b></td><td>${c.gas}</td><td>${c.cap}</td><td><span class="pill ${c.status==='filled'?'pg':'pr'}">${c.status}</span></td><td>${c.loc}</td><td>${esc(c.held||'—')}</td><td>${c.reg}</td><td><button class="btn s" onclick="toast('Edit cylinder')">Edit</button> <button class="btn s" onclick="tog('${c.no}')">${c.active?'Retire':'Reactivate'}</button></td></tr>`));
+function tog(n){const c=cyl.find(x=>x.no===n);c.active=!c.active;draw()}
+function regCyl(){cyl.unshift({no:'KK-'+(k++),gas:gf||'Oxygen',cap:'47 L',status:'empty',loc:'godown',held:'',reg:today,active:true});toast('Cylinder registered');draw()}
+V.fire=()=>`<div class="tools"><button class="btn" onclick="toast('Fire products list')">📦 Products</button><button class="btn p" onclick="setOps('fire')">➕ Record fire work</button></div><div class="sec"><h2>Fire Movements</h2></div>`+tbl([['Document'],['Date'],['Customer'],['Products'],['Value',1],['Invoice']],fire.map(f=>`<tr><td>${f.doc}</td><td>${f.date}</td><td>${f.c}</td><td>${f.p}</td><td class="r">${inr(f.v)}</td><td><button class="btn s" onclick="toast('Opens the GST invoice')">View</button></td></tr>`));
+V.dryc=()=>`<p class="sub">Dry ice sold alongside gas, billed on the same invoice series.</p><div class="sec"><h2>Dry Ice Movements</h2></div>`+tbl([['Sale'],['Customer'],['Products'],['Value',1],['Payment'],['Actions']],dry.slice(0,4).map(d=>`<tr><td>${d.id}</td><td>${d.c}</td><td>${d.p} · ${d.q} kg</td><td class="r">${inr(d.amt)}</td><td><span class="pill ${d.paid?'pg':'pr'}">${d.paid?'Paid':'Unpaid'}</span></td><td><button class="btn s" onclick="setOps('dry')">Open</button></td></tr>`));
+let at='ov';
+const ACC={ov:['📊 Overview',['Receipts','Payments','Expenses']],day:['💰 Daily Transactions',['Receipts','Payments','Expenses','Contra','Journal','Cash / Bank Book']],sp:['📗 Sales & Purchases',['Sales Register','Purchase Register','Credit Notes','Debit Notes']],led:['📖 Ledgers & Outstanding',['Ledger','Customer Outstanding','Supplier Payables','Chart of Accounts']],gst:['🧾 GST',['GSTR-1','GSTR-3B','ITC','HSN Summary']],fin:['🏛️ Final Accounts',['Trial Balance','Trading','P&L','Balance Sheet']],set:['🔐 Settings & Audit',['FY Lock','Opening Balances','Audit Log']]};
+V.acc=()=>{const sales=mv.reduce((s,m)=>s+m.n*m.rate,0)+dry.reduce((s,d)=>s+d.amt,0)+fire.reduce((s,f)=>s+f.v,0);return `<p class="sub">Financial year 2026-27</p><div class="acctabs">${Object.entries(ACC).map(([k2,v])=>`<button class="${at===k2?'on':''}" onclick="at='${k2}';draw()">${v[0]}</button>`).join('')}</div>
+<div class="chips" style="margin-bottom:14px">${ACC[at][1].map(x=>`<span>${x}</span>`).join('')}</div>
+<div class="grid">${[['Sales this month',sales],['Received',sales*.62],['Outstanding',sales*.38],['GST payable',sales*.18*.6]].map(x=>`<div class="card stat"><div class="l">${x[0]}</div><div class="n">${inr(x[1])}</div></div>`).join('')}</div>`+tbl([['Ledger'],['Debit',1],['Credit',1]],[['Sales · Gas',0,sales*.5],['Sales · Dry ice',0,sales*.3],['Sales · Fire safety',0,sales*.2],['Sundry debtors',sales*.38,0],['Bank',sales*.62,0]].map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]?inr(r[1]):'—'}</td><td class="r">${r[2]?inr(r[2]):'—'}</td></tr>`))};
+V.rep=()=>`<div class="card"><div class="tools"><input type="date" value="${today}"><select><option>All types</option><option>Delivery</option><option>Collection</option></select><select><option>All customers</option>${CUST.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn p" onclick="toast('Report ready to download as Excel or PDF')">View</button></div></div><div style="height:12px"></div>`+tbl([['Type'],['Movements',1],['Cylinders',1]],['Delivery','Collection','Sent to supplier','Received from supplier'].map(t=>{const a=mv.filter(m=>m.type===t);return `<tr><td>${t}</td><td class="r">${a.length}</td><td class="r">${a.reduce((s,m)=>s+m.n,0)}</td></tr>`}));
+const simple=(t,x)=>()=>`<div class="card"><b>${t}</b><p style="color:#64748b;margin:6px 0 0">${x}</p></div>`;
+V.mas=simple('Masters','Customers, suppliers, vehicles, gases and capacities, each with GST details.');
+V.invset=simple('Invoice Setup','Invoice series (KK, F), letterhead, bank details and terms printed on every GST invoice.');
+V.docs=simple('Documents','Every invoice and challan as a PDF, searchable by number or party.');
+V.staff=simple('Staff Accounts','Admin, office and driver logins. Each person sees only what their role allows.');
+V.audit=()=>tbl([['When'],['Who'],['What']],mv.slice(0,5).map(m=>`<tr><td>${m.date} 10:3${m.n}</td><td>${m.by}</td><td>Recorded ${m.type.toLowerCase()} ${m.doc}</td></tr>`));
+// Fire safety operations
+const fcnt=s=>fire.filter(f=>f.st===s).length;
+V.fdash=()=>`<p class="sub">Fire extinguisher service, refills and deliveries.</p><div class="quick"><button class="btn p" onclick="newFire()">➕ New Fire Safety Order</button><button class="btn" onclick="go('fall')">📒 All Orders</button><button class="btn" onclick="go('fcust')">👥 Customers</button></div>
+<div class="grid">${[["Today's Orders",fire.filter(f=>f.date===today).length],['Pending',fire.filter(f=>f.st!=='Completed').length],['Completed',fcnt('Completed')],['Refills Pending',fcnt('Refill pending')],['Deliveries Pending',fcnt('Delivery pending')],['Follow-ups Due',fcnt('Follow-up due')]].map(s=>`<div class="card stat"><div class="l">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div><div class="sec"><h2>Latest orders</h2></div>`+fireTbl(fire);
+function fireTbl(a){return tbl([['Order'],['Date'],['Customer'],['Work'],['Value',1],['Status'],['']],a.map(f=>`<tr><td>${f.doc}</td><td>${f.date}</td><td>${f.c}</td><td>${f.p}</td><td class="r">${inr(f.v)}</td><td><span class="pill ${f.st==='Completed'?'pg':'pa'}">${f.st}</span></td><td>${f.st!=='Completed'?`<button class="btn s" onclick="doneFire('${f.doc}')">Mark done</button>`:''}</td></tr>`))}
+function doneFire(d){fire.find(f=>f.doc===d).st='Completed';toast('Order marked completed');draw()}
+function newFire(){fire.unshift({doc:'FS2026'+(300+fire.length),date:today,c:CUST[fire.length%CUST.length],p:'ABC 6 kg refill ×2',v:1200,st:'Refill pending'});toast('New order added');draw()}
+V.fall=()=>fireTbl(fire);V.fpend=()=>fireTbl(fire.filter(f=>f.st!=='Completed'));V.frefill=()=>fireTbl(fire.filter(f=>f.st==='Refill pending'));V.fdel=()=>fireTbl(fire.filter(f=>f.st==='Delivery pending'));V.ffol=()=>fireTbl(fire.filter(f=>f.st==='Follow-up due'));
+V.fcust=()=>tbl([['Customer'],['Extinguishers'],['Next refill']],CUST.slice(0,5).map((c,i)=>`<tr><td>${c}</td><td>${4+i*3}</td><td>2027-0${1+i}-15</td></tr>`));
+V.fprod=()=>tbl([['Product'],['Rate',1]],[['ABC 4 kg',2100],['ABC 6 kg',2700],['ABC 9 kg',3400],['CO₂ 4.5 kg',4900],['Refill ABC per kg',110]].map(p=>`<tr><td>${p[0]}</td><td class="r">${inr(p[1])}</td></tr>`));
+// Dry ice operations
+let ds='',dq='',dunp=false,dchk=false;
+const ST=['Pending','Confirmed','Packed','Dispatched','Delivered','Cancelled'];
+V.ddash=()=>{const a=dry.filter(d=>(!ds||d.st===ds)&&(!dunp||!d.paid)&&(!dchk||d.chk)&&(d.id+d.c+d.place).toLowerCase().includes(dq.toLowerCase()));
+return `<p class="sub">Dry ice orders, packaging, dispatch and delivery.</p><div class="grid">${[["📋 Today's Orders",dry.length],['⏳ Pending Orders',dry.filter(d=>d.st==='Pending'||d.st==='Confirmed').length],['📦 Packaging Pending',dry.filter(d=>d.st==='Confirmed').length],['🏷️ Ready for Dispatch',dry.filter(d=>d.st==='Packed').length],['🚚 Out for Delivery',dry.filter(d=>d.st==='Dispatched').length],['💰 Payment Pending',dry.filter(d=>!d.paid).length]].map(s=>`<div class="card stat"><div class="l">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div>
+<div class="sec"><h2>Dry Ice Orders</h2><div style="display:flex;gap:8px"><button class="btn" onclick="importX()">📄 Import Excel</button><button class="btn p" onclick="newDry()">➕ New order</button></div></div>
+<div class="tools"><input type="search" id="dq" placeholder="Search order, customer or phone…" value="${esc(dq)}"><select onchange="ds=this.value;draw()"><option value="">All statuses</option>${ST.map(s=>`<option ${ds===s?'selected':''}>${s}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" ${dunp?'checked':''} onchange="dunp=this.checked;draw()"> Unpaid only</label><label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" ${dchk?'checked':''} onchange="dchk=this.checked;draw()"> Needs check</label></div>`+
+tbl([['Order'],['Customer'],['Place'],['Product'],['Qty',1],['Amount',1],['Payment'],['Status'],['Actions']],a.map(d=>`<tr style="${d.chk?'background:#fefce8':''}"><td>${d.id}</td><td>${esc(d.c)}</td><td>${d.place}</td><td>${d.p}</td><td class="r">${d.q} kg</td><td class="r">${inr(d.amt)}</td><td><span class="pill ${d.paid?'pg':'pr'}">${d.paid?'Paid ✓':'Unpaid'}</span></td><td><select onchange="setSt('${d.id}',this.value)">${ST.map(s=>`<option ${d.st===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${d.paid?'':`<button class="btn s" onclick="pay('${d.id}')">Mark paid</button>`} <button class="btn s" onclick="toast('Edit order')">Edit</button></td></tr>`))};
+function setSt(id,s){dry.find(d=>d.id===id).st=s;toast(id+' is now '+s);draw()}
+function pay(id){dry.find(d=>d.id===id).paid=true;toast('Payment recorded (Cash / UPI)');draw()}
+function newDry(){dry.unshift({id:'DI2026'+(1210+dry.length),c:'Walk-in customer',place:'Godown',p:'Dry ice pellets',q:5,amt:325,paid:false,st:'Pending',chk:false});toast('New order added');draw()}
+function importX(){['Ice Cream Hub','Lab Supplies Co.'].forEach((c,i)=>dry.unshift({id:'DI2026'+(1300+i),c,place:'Imported',p:'Dry ice pellets',q:12+i*8,amt:(12+i*8)*65,paid:false,st:'Pending',chk:i===1}));toast("Day sheet imported: 2 orders, 1 row needs a check (yellow)");draw()}
+V.dprod=()=>tbl([['Product'],['Rate per kg',1]],[['Dry ice pellets (3 mm)',65],['Dry ice pellets (16 mm)',62],['Dry ice blocks',60],['Thermocol box',180]].map(p=>`<tr><td>${p[0]}</td><td class="r">${inr(p[1])}</td></tr>`));
+V.dinv=()=>`<div class="grid">${[['Produced today','420 kg'],['Packed','180 kg'],['In stock','240 kg']].map(s=>`<div class="card stat"><div class="l">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div>`;
+V.dstaff=simple('Staff','Packers and delivery staff, with what each one is allowed to change.');
+function draw(){
+ const nav=NAV[ops],name=(nav.find(n=>n[0]===page)||[0,0,page==='rec'?'Record movement':page==='cap'?'Capacity-wise':page==='cust'?'Customer stock':'Dashboard'])[2];
+ $('#nav').innerHTML=nav.map(n=>`<a class="${n[0]===page?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</a>`).join('');
+ $('#bottom').innerHTML=BOTTOM[ops].map(n=>`<a class="${n[0]===page?'on':''}" onclick="${n[0]==='rec'?"rec('Delivery')":"go('"+n[0]+"')"}"><span>${n[1]}</span>${n[2]}</a>`).join('');
+ $('#ttl').textContent=name;$('#view').innerHTML=V[page]();
+ const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+ const di=$('#dq');if(di)di.oninput=e=>{dq=e.target.value;const p=e.target.selectionStart;draw();const n=$('#dq');n.focus();n.setSelectionRange(p,p)};
+}
+draw();
+</script>
+</body>
+</html>

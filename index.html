@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandni Kalwani · App Portfolio</title>
+<meta name="description" content="Chandni Kalwani, app portfolio: business apps built with sample-data demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday personal page, confident and warm, made to show clients (v2: navy, ocean blue and white, her own colours)
+   IDEA a metro line map of her work: one line, each stop a thing she built, zones for each stage
+   PICTURE the full-width line map, stations clickable, zones as colour fields; vertical on phones
+   COLOUR deep navy ground, white ink, ocean-blue line and accent, steel blue for second tier, white for "live"
+   TYPE Inter Tight light, very large for the name; Inter for text
+   LAYOUT name and intro across the top with figures at right; map full width beneath; then filterable app cards, skills, contact */
+:root{color-scheme:dark;--bg:#061a2e;--bg2:#0b2540;--bg3:#11304f;--ink:#ffffff;--soft:#c8dbec;--mute:#8faac3;--rose:#2bb3e6;--dusk:#5d8fb8;--mint:#ffffff;--on:#03192c;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:18px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+nav b{font:600 18px/1 "Inter Tight",sans-serif;margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font:300 clamp(48px,8vw,104px)/.95 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:36em;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-top:1px solid var(--line);padding-top:18px}
+.figs div{font-size:14px;color:var(--mute)}
+.figs b{display:block;font:600 clamp(30px,4vw,42px)/1 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px}
+.mapbox{padding-top:0}
+.fig{position:relative;height:320px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Inter,sans-serif}
+.st{cursor:pointer}
+.st:focus{outline:none}
+.st:focus-visible circle.ring,.st:hover circle.ring{stroke:var(--ink);stroke-width:3}
+.route{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.8s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+h2{font:600 clamp(30px,4vw,44px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 22px;max-width:44em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{font:500 15px/1 Inter,sans-serif;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:22px;padding:0 16px;height:44px;cursor:pointer}
+.chips button span{color:var(--mute);margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--rose);color:var(--on);border-color:var(--rose)}
+.chips button[aria-pressed=true] span{color:var(--on)}
+.chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:20px}
+.card.flash{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pill{font:600 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.p-live{background:var(--mint);color:var(--on)}
+.p-prog{background:var(--rose);color:var(--on)}
+.p-demo{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.p-proto{background:var(--dusk);color:var(--on)}
+.p-team{background:var(--bg3);color:var(--ink);border:1px solid var(--dusk)}
+.p-idea{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.for{font-size:13px;color:var(--mute)}
+.card h3{font:600 23px/1.15 "Inter Tight",sans-serif;margin:0;letter-spacing:-.01em}
+.card p{margin:0;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.card li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tags span{font-size:13px;color:var(--ink);background:var(--bg3);border-radius:6px;padding:4px 8px}
+.open{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:22px;background:var(--rose);color:var(--on);font-weight:600;text-decoration:none;align-self:flex-start}
+.open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.next{font-size:14px;color:var(--mute)}
+.next b{color:var(--soft);font-weight:600}
+.alt{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cols h3{font:600 20px/1.2 "Inter Tight",sans-serif;margin:0 0 8px;color:var(--rose)}
+.cols p{margin:0;color:var(--soft);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 28px}
+.skills h3{font:600 16px/1.2 Inter,sans-serif;margin:0 0 8px;color:var(--ink)}
+.skills .tags{margin:0;padding:0}
+.contact{background:var(--rose);color:var(--on)}
+.contact h2{color:var(--on)}
+.contact p{margin:0 0 10px;max-width:40em;font-size:18px}
+.contact .gh{font-weight:600}
+.contact a{color:var(--on);font-weight:600}
+.ask{background:transparent;color:var(--ink);border:1px solid var(--rose)}
+footer{padding:18px max(5vw,16px);color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}nav{gap:4px 16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Chandni Kalwani</b><a href="#apps">Apps</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Chandni<br>Kalwani</h1>
+   <p class="lede">I started out <strong>breaking software for a living</strong>, as a QA automation engineer testing trading systems for the NSE at Capgemini. Now I <strong>build it</strong>: store apps, order systems, CRMs and AI automations for small businesses.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band mapbox" aria-label="Map of my work">
+ <div class="wrap">
+  <div class="fig" id="mapfig"><svg id="map" role="img" aria-label="A metro line with one stop for each app, from testing to AI automation"></svg></div>
+  <p class="hint">Every stop is something I built. Tap one to jump to it.</p>
+ </div>
+</section>
+
+<section class="band" id="apps">
+ <div class="wrap">
+  <h2>Apps and demos</h2>
+  <p class="sub">Real systems running for real businesses, and the tools I built along the way. My apps run inside clients' own teams, so I show them in a guided demo with sample data, never with real client data.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>What I work with</h2>
+  <p class="sub">Tools I've shipped with, not just studied.</p>
+  <div class="skills" id="skills-list"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Have a manual process that eats your day?</h2>
+  <p>Orders lost in WhatsApp, payments nobody follows up, stock kept in three spreadsheets. I'll map it with you, build the fix, and test it properly before you rely on it.</p>
+  <p class="gh">Email: <a href="mailto:chandnikalwani8@gmail.com">chandnikalwani8@gmail.com</a></p>
+  <p class="gh">WhatsApp: <a href="https://wa.me/918305929011">+91 83059 29011</a></p>
+  <p class="gh">GitHub: 8-chandni</p>
+ </div>
+</section>
+
+<script>
+{
+const apps=[
+ {id:'kkoms',name:'KK OMS',st:'live',stl:'Live',who:'For an industrial and medical gas supplier',line:'The whole inventory and order system the business runs on: every product, cylinder and order in one place.',pts:['Stock of every product in one place: gases, cylinders, dry ice and fire-safety items','Tracks each gas cylinder: where it is, who holds it and since when','Dry ice orders get a QR code; one scan at the gate marks them dispatched','GST invoices with HSN codes, tax split and round-off worked out for you'],tags:['Next.js','TypeScript','Supabase','Vercel'],demo:'demos/kk-oms.html'},
+ {id:'crm',name:'KK Fire CRM',st:'live',stl:'Live',who:'For a fire-safety equipment dealer',line:'Began as an order and payment tracker built from the dealer\'s WhatsApp group, and grew into a full CRM.',pts:['Turns chat messages into orders, payments and status','Shows pending payments and follow-ups at a glance','AI lead capture and follow-up, plus a WhatsApp Business connection'],tags:['React','Vite','TypeScript','Supabase','WhatsApp Business API','n8n','GitHub Actions'],demo:'demos/kk-fire-crm.html'},
+ {id:'xita',name:'Xita App',st:'live',stl:'Live, still growing',who:'For Xita Technology',line:'The internal app Xita Technology, a digital services company, runs its operations on. It is in use and I am still adding to it.',pts:['Schedules tasks and delegates them to the right person','Shows every client and product at the stage it is in right now','Tracks each person\'s workload and what is running late'],tags:[],demo:'demos/xita.html'},
+ {id:'laddhaji',name:'Laddhaji Supermarket',st:'prog',stl:'In progress',who:'For a neighbourhood grocery store',line:'A full online grocery store with its own admin panel, built from the shop\'s own product sheet.',pts:['14 categories and every product loaded from the client\'s Excel SKU list','Weight variants on every product, with "From ₹X" pricing carried through cart, checkout and orders','Hindi and English names, so shoppers can search in either','CSV bulk upload and an admin panel for products, orders and stock'],tags:['React','Vite','TypeScript','Node.js','Express','MongoDB Atlas'],next:'Phone app install (PWA) and going live.',demo:'demos/laddhaji.html'},
+ {id:'tally',name:'Tally Warranty Connector',st:'prog',stl:'In progress',who:'For a refrigeration parts business',line:'Tracks compressors by model, serial number and warranty, and talks to Tally both ways.',pts:['Serial numbers are scanned at dispatch, before billing','Pushes serials into TallyPrime, up to about 1,000 per model','Reads sales back from Tally to link each unit to its customer and warranty date'],tags:['Next.js','Supabase','Gemini vision','TallyPrime XML API','Barcode scanning'],demo:'demos/tally.html'},
+ {id:'priyana',name:'Priyana\'s Collection',st:'proto',stl:'Built',who:'For a garba outfit rental shop',line:'A staff-only app for renting out garba outfits: the catalogue, each rental, deposits and returns.',pts:['Catalogue of outfits in sections, with each accessory tied to its outfit, plus a Kids section','Imports a whole folder of shoot photos at once','Rental totals can be set by hand, and a wrong payment method can be corrected','A built-in AI assistant running on Gemini'],tags:['Next.js','Vercel','Gemini'],demo:'demos/priyanas-collection.html'},
+ {id:'testgen',name:'AI Test Case Generator',st:'proto',stl:'Built',who:'For QA teams',line:'My first AI app: describe a feature and get structured test cases back.',pts:['Written by a tester, for testers','Turns plain feature descriptions into ready-to-review test cases'],tags:['Python','Claude API']},
+ {id:'book',name:'Book Recommendation App',st:'team',stl:'Team project',who:'For BookTok and mood readers',line:'Mood-based book discovery, built with a team of six.',pts:['Find books by mood and trope, not just genre','I worked on the backend and database design'],tags:['Supabase','PostgreSQL','FastAPI','Open Library API']}
+];
+const zones=[
+ {name:'Testing',stops:[{id:'qa',l:['QA at','Capgemini']}]},
+ {name:'First AI builds',stops:[{id:'testgen',l:['Test Case','Generator']},{id:'book',l:['Book app','(team)']}]},
+ {name:'Full-stack apps',stops:[{id:'laddhaji',l:['Laddhaji','Supermarket']},{id:'kkoms',l:['KK OMS']},{id:'priyana',l:['Priyana\'s','Collection']}]},
+ {name:'Business systems',stops:[{id:'crm',l:['KK Fire','CRM']},{id:'tally',l:['Tally','connector']},{id:'xita',l:['Xita','App']}]}
+];
+const skills=[
+ ['AI and automation',['Claude API','n8n']],
+ ['Testing',['Selenium','Java','TestNG','Cucumber','Playwright','Maven']],
+ ['Frontend',['React','TypeScript','Vite','HTML and CSS']],
+ ['Backend and data',['Node.js','Express','MongoDB','Supabase','FastAPI','Python']],
+ ['Integrations',['WhatsApp Business API','TallyPrime','Google Sheets']],
+ ['Shipping',['Vercel','Render','GitHub Actions','Remotion']]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const biz=apps.filter(a=>['laddhaji','kkoms','crm','tally','xita'].includes(a.id)).length;
+document.getElementById('figs').innerHTML=[[apps.length,'apps built'],[biz,'built for real businesses'],[apps.filter(a=>a.st==='live').length,'live, in daily business use'],['2 yrs','in QA automation']].map(f=>`<div><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join('');
+
+const filters=[['all','All'],['live','Live'],['prog','In progress'],['proto','Built'],['team','Team']];
+let cur='all';
+const chipsEl=document.getElementById('chips'),grid=document.getElementById('grid');
+const count=k=>k==='all'?apps.length:apps.filter(a=>a.st===k).length;
+function renderChips(){chipsEl.innerHTML=filters.filter(f=>count(f[0])).map(f=>`<button type="button" id="f-${f[0]}" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${esc(f[1])}<span>${count(f[0])}</span></button>`).join('')}
+function card(a){return `<article class="card" id="app-${a.id}"><div class="meta"><span class="pill p-${a.st}">${esc(a.stl)}</span><span class="for">${esc(a.who)}</span></div><h3>${esc(a.name)}</h3><p>${esc(a.line)}</p>${a.pts.length?`<ul>${a.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${a.next?`<div class="next"><b>Next:</b> ${esc(a.next)}</div>`:''}${a.demo?`<a class="open" href="${a.demo}">Open the demo</a>`:a.ask?`<a class="open" href="#contact">Ask for a demo</a>`:''}<div class="tags">${a.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`}
+function renderGrid(){grid.innerHTML=apps.filter(a=>cur==='all'||a.st===cur).map(card).join('')}
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;renderChips();renderGrid()});
+renderChips();renderGrid();
+
+function go(id){
+ if(id==='qa'){document.getElementById('skills').scrollIntoView();return}
+ if(id==='you'){document.getElementById('contact').scrollIntoView();return}
+ if(cur!=='all'){cur='all';renderChips();renderGrid()}
+ const el=document.getElementById('app-'+id);if(!el)return;
+ el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+}
+
+document.getElementById('skills-list').innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><div class="tags">${s[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+const svg=document.getElementById('map'),box=document.getElementById('mapfig');
+const fills=['#0a2238','#0e2a45','#0a2238','#0e2a45','#081d31'];
+const stops=zones.flatMap((z,zi)=>z.stops.map(s=>({...s,zi})));
+const status=id=>id==='you'?'idea':(apps.find(a=>a.id===id)||{st:'done'}).st;
+function dot(st){return st==='live'?'#ffffff':st==='prog'?'#2bb3e6':st==='idea'?'#061a2e':'#8faac3'}
+let lastW=0;
+function draw(){
+ const W=box.clientWidth;if(!W||W===lastW&&svg.childNodes.length)return;lastW=W;
+ const vert=W<620;let h='';
+ if(!vert){
+  box.style.height='320px';const H=320,pl=8,pr=8,y=H/2+6,n=stops.length,stepX=(W-pl-pr)/n;
+  const xs=stops.map((s,i)=>pl+stepX*(i+.5));
+  zones.forEach((z,zi)=>{const idx=stops.map((s,i)=>s.zi===zi?i:-1).filter(i=>i>=0);const x0=pl+stepX*idx[0],x1=pl+stepX*(idx[idx.length-1]+1);
+   const zl=(x1-x0-16)<z.name.length*7.6?z.name.split(' '):[z.name];
+   h+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H}" fill="${fills[zi]}"/>${zl.map((t,k)=>`<text x="${x0+8}" y="${24+k*17}" fill="#c8dbec" font-size="13" font-weight="600">${esc(t)}</text>`).join('')}`});
+  const lastSolid=xs[n-1];
+  h+=`<path class="route" d="M${xs[0]} ${y} H${lastSolid}" stroke="#2bb3e6" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+  stops.forEach((s,i)=>{const up=i%2===0,ty=up?y-58:y+50;
+   h+=`<g class="st" tabindex="0" role="button" aria-label="${esc(s.l.join(' '))}" data-id="${s.id}"><line x1="${xs[i]}" y1="${up?y-36:y+18}" x2="${xs[i]}" y2="${up?y-18:y+34}" stroke="#8faac3" stroke-width="1.5"/><circle class="ring" cx="${xs[i]}" cy="${y}" r="13" fill="${dot(status(s.id))}" stroke="${s.id==='you'?'#2bb3e6':'#061a2e'}" stroke-width="4"/>${s.l.map((t,k)=>`<text x="${xs[i]}" y="${ty+k*18-(up?(s.l.length-1)*18:0)}" text-anchor="middle" fill="#ffffff" font-size="${W<820?13:14}" font-weight="500">${esc(t)}</text>`).join('')}</g>`});
+ }else{
+  const rowH=50,top=8,zh=34;let yy=top;const pos=[];
+  zones.forEach((z,zi)=>{const y0=yy;yy+=zh;z.stops.forEach(()=>{pos.push(yy+rowH/2);yy+=rowH});
+   h+=`<rect x="0" y="${y0}" width="${W}" height="${yy-y0}" fill="${fills[zi]}"/><text x="${W-12}" y="${y0+22}" text-anchor="end" fill="#c8dbec" font-size="13" font-weight="600">${esc(z.name)}</text>`});
+  const H=yy+8;box.style.height=H+'px';const x=30,n=stops.length;
+  h+=`<path class="route" d="M${x} ${pos[0]} V${pos[n-1]}" stroke="#2bb3e6" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+  stops.forEach((s,i)=>{h+=`<g class="st" tabindex="0" role="button" aria-label="${esc(s.l.join(' '))}" data-id="${s.id}"><rect x="0" y="${pos[i]-rowH/2}" width="${W*.7}" height="${rowH}" fill="transparent"/><circle class="ring" cx="${x}" cy="${pos[i]}" r="12" fill="${dot(status(s.id))}" stroke="${s.id==='you'?'#2bb3e6':'#061a2e'}" stroke-width="4"/><text x="${x+26}" y="${pos[i]+5}" fill="#ffffff" font-size="15" font-weight="500">${esc(s.l.join(' '))}</text></g>`});
+ }
+ svg.innerHTML=h;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)go(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.id)}});
+const ro=new ResizeObserver(draw);ro.observe(box);draw();
+}
+</script>
+</body>
+</html>

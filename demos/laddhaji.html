@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laddhaji · demo with sample data</title>
+<style>
+:root{--m:#7a1f1f;--m2:#5c1212;--cream:#fff9f0;--sand:#fbf0dc;--gold:#d9a441;--ink:#2b1a12;--mute:#7c6a5d;--line:#eadcc6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,.f{font-family:Futura,"Josefin Sans","Trebuchet MS",sans-serif}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;padding:6px 14px;text-align:center}
+.mode{display:flex;justify-content:center;gap:6px;padding:8px;background:var(--m2)}
+.mode button{border:1px solid #a24b4b;background:transparent;color:#fde7d0;border-radius:999px;padding:4px 14px;cursor:pointer;font-size:13px}
+.mode button.on{background:var(--gold);color:var(--m2);border-color:var(--gold);font-weight:700}
+header{position:sticky;top:0;z-index:10;background:rgba(255,249,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:10px 18px}
+.logo{background:linear-gradient(135deg,#f6c75b,#d68a1c);color:var(--m2);font-weight:800;border-radius:8px;padding:6px 10px;font-family:Futura,"Trebuchet MS",sans-serif;cursor:pointer}
+.srch{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
+.srch input{border:0;outline:0;flex:1;background:none}
+.hl{display:flex;gap:14px;align-items:center;font-size:14px}.hl a{cursor:pointer}
+.cartb{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.cartb span{position:absolute;top:-5px;right:-5px;background:var(--m);color:#fff;border-radius:999px;font-size:11px;padding:0 6px}
+.hero{background:radial-gradient(1200px 400px at 20% 0,#8f2a2a,var(--m) 55%,#651717);color:#fff8ee}
+.hin{max-width:1180px;margin:0 auto;padding:38px 18px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.tagl{display:inline-block;border:1px solid #c58a4a;background:rgba(255,255,255,.06);color:#f5c27a;border-radius:8px;padding:4px 10px;font-size:14px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:14px 0 6px;font-style:italic;font-weight:500}
+.hero h1 b{display:block;color:var(--gold);font-style:normal;font-size:1.3em}
+.hero h3{margin:0 0 12px;font-style:italic;font-weight:500}
+.hero p{color:#f3dcc7;max-width:30em}
+.hs{display:flex;background:#fff;border-radius:999px;padding:5px;max-width:420px;margin-top:16px}.hs input{flex:1;border:0;outline:0;padding:6px 12px;color:var(--ink)}
+.hs button,.btn{background:var(--m);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:600}
+.pop{margin-top:10px;font-size:13px;color:#f3dcc7}.pop a{color:#fff;margin-left:8px;cursor:pointer;text-decoration:underline dotted}
+.pic{background:linear-gradient(160deg,#fff,#f3e6cf);border-radius:20px;border:3px solid #f2d3b3;aspect-ratio:4/3.3;display:grid;place-items:center;font-size:76px;position:relative}
+.trust{position:absolute;left:-14px;bottom:-14px;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 18px}
+.eyebrow{color:#b8862f;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sec h2{color:var(--m);font-size:30px;margin:2px 0 2px;font-style:italic}
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-top:16px}
+.cat{background:#f6e7cf;border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;border:2px solid transparent}
+.cat.on{border-color:var(--m)}.cat div{font-size:30px}.cat small{display:block;font-weight:600;margin-top:4px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc .im{height:120px;display:grid;place-items:center;font-size:52px;background:#fdf4e5}
+.pc .bd{padding:10px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pc b{font-size:15px}.pc .en{color:var(--mute);font-size:12.5px}
+.pc select{border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff}
+.pr{font-weight:700;color:var(--m)}.pc .btn{margin-top:auto;padding:7px}
+.band{background:linear-gradient(90deg,#3a2a14,#7a5a12);color:#fff;border-radius:18px;padding:24px;margin:26px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--m);color:#fff;padding:22px;border-radius:18px;text-align:center}
+.feat p{color:#f3dcc7;font-size:13px;margin:4px 0 0}
+footer{background:var(--m2);color:#e9cfb8;margin-top:28px;border-top:3px solid var(--gold)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;font-size:13.5px}
+footer h4{color:var(--gold);letter-spacing:.12em;font-size:12px;margin:0 0 8px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(105%);transition:.25s;z-index:30;display:flex;flex-direction:column}
+.drawer.on{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dl{flex:1;overflow:auto;padding:8px 16px}.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .q{display:flex;gap:4px;align-items:center}.ci .q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.df{padding:14px 16px;border-top:1px solid var(--line)}
+.form{display:grid;gap:10px;max-width:520px}.form label{display:grid;gap:3px;font-size:13px;font-weight:600}.form input,.form select{padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:400}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{padding:4px 10px;border-radius:999px;background:#f1e6d4;font-size:12.5px}.steps span.on{background:var(--m);color:#fff}
+/* admin */
+.adm{display:grid;grid-template-columns:220px 1fr;min-height:70vh}
+.adm aside{background:#1f1512;color:#e9d7c5;padding:14px 10px}.adm aside a{display:block;padding:8px 10px;border-radius:8px;cursor:pointer}.adm aside a.on{background:var(--m);color:#fff}
+.adm main{padding:18px;background:#faf6f0}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f6ecdc;font-size:12px}
+.pill{border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;background:#f1e6d4}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kp div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.kp b{display:block;font-size:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:40}#toast.on{opacity:1}
+@media(max-width:760px){.hin{grid-template-columns:1fr}.pic{display:none}.hl .hide{display:none}.adm{grid-template-columns:1fr}.adm aside{display:flex;overflow-x:auto;gap:4px}.adm aside a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo with sample data.</b> Runs in your browser only. Prices and orders are made up, and nothing is charged.</div>
+<div class="mode"><button id="m1" class="on" onclick="setMode('shop')">Shop</button><button id="m2" onclick="setMode('admin')">Admin panel</button></div>
+<div id="shop">
+<header><div class="hd"><span class="logo" onclick="home()">लढ्ढाजी</span><div class="srch">🔍<input id="q" placeholder="Search for dal, chawal, masale..."></div><div class="hl"><a class="hide" onclick="showCats()">Browse Aisles</a><a class="hide" onclick="track()">👤 Sign In</a><button class="cartb" onclick="openCart()" aria-label="Cart">🛍<span id="cc">0</span></button></div></div></header>
+<div id="page"></div>
+<footer><div class="wrap"><div><span class="logo">लढ्ढाजी</span><p style="color:#f5c27a;margin:10px 0 4px">शुद्धता एवं स्वाद – गुणवता के साथ</p><p>Your trusted partner, delivering quality products to your doorstep with freshness and care.</p></div><div><h4>SHOP</h4>All Categories<br>Masala and Spices<br>Rice, Pulses &amp; Grains<br>Sweets</div><div><h4>HELP</h4>Help Center<br><a onclick="track()" style="cursor:pointer;text-decoration:underline">Track Your Order</a><br>Shipping Information<br>Contact Us</div><div><h4>ABOUT US</h4>Our Story<br>Careers<br>Find Our Store</div></div></footer>
+</div>
+<div id="admin" style="display:none"></div>
+<div class="drawer" id="drawer"><div class="dh"><b class="f" style="font-size:18px;color:var(--m)">Your basket</b><button class="cartb" onclick="closeCart()">✕</button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const CATS=[['masala','🌶️','Masala and Spices'],['dal','🫘','Dal & Pulses'],['rice','🍚','Rice & Grains'],['atta','🌾','Atta & Flour'],['dry','🥜','Dry Fruits'],['oil','🫒','Oil & Ghee'],['sweet','🍬','Sweets'],['snack','🥨','Namkeen & Snacks'],['tea','🍵','Tea & Coffee'],['pickle','🥭','Pickles'],['papad','🫓','Papad & Fryums'],['pooja','🪔','Pooja Items'],['dairy','🥛','Dairy'],['home','🧼','Home Care']];
+const P=[
+ ['p1','masala','केसरश्री दूध मसाला','Kesar doodh masala','🥛',[['100 g',95],['200 g',180]],1],
+ ['p2','masala','गरम मसाला','Garam masala','🌶️',[['100 g',70],['500 g',320]]],
+ ['p3','masala','पानी पूरी मसाला','Pani puri masala','🧆',[['50 g',35],['100 g',65]]],
+ ['p4','masala','हल्दी पाउडर','Turmeric powder','🟡',[['200 g',58],['500 g',135]]],
+ ['p5','dal','तुअर दाल','Toor dal','🫘',[['500 g',88],['1 kg',170]]],
+ ['p6','dal','मूंग दाल','Moong dal','🫛',[['500 g',79],['1 kg',152]]],
+ ['p7','rice','बासमती चावल','Basmati rice','🍚',[['1 kg',125],['5 kg',590]]],
+ ['p8','rice','कोलम चावल','Kolam rice','🍙',[['1 kg',68],['5 kg',320]]],
+ ['p9','dry','काजू','Cashew W320','🥜',[['250 g',245],['500 g',480]]],
+ ['p10','dry','बादाम','Almonds','🌰',[['250 g',215],['500 g',420]]],
+ ['p11','tea','मसाला चाय','Masala chai','🍵',[['250 g',140],['500 g',270]]],
+ ['p12','sweet','सोन पापड़ी','Soan papdi','🍬',[['250 g',90],['500 g',170]]],
+ ['p13','atta','चक्की आटा','Chakki atta','🌾',[['5 kg',265],['10 kg',515]]],
+ ['p14','oil','देसी घी','Desi ghee','🧈',[['500 ml',340],['1 L',665]]]].map(a=>({id:a[0],cat:a[1],hi:a[2],en:a[3],e:a[4],v:a[5],nw:a[6]}));
+let cart=[],orders=[{no:'LDJ-10233',who:'Sample Customer',items:3,total:612,st:'Delivered',on:'2026-12-08'},{no:'LDJ-10234',who:'Demo Buyer',items:5,total:1245,st:'Out for delivery',on:'2026-12-10'}],cat='',q='';
+const from=p=>Math.min(...p.v.map(x=>x[1]));
+function card(p){return `<div class="pc"><div class="im">${p.e}</div><div class="bd"><b class="f">${p.hi}</b><span class="en">${p.en}</span><select id="v_${p.id}" onchange="document.getElementById('pr_${p.id}').textContent='${'₹'}'+this.selectedOptions[0].dataset.p">${p.v.map(v=>`<option value="${v[0]}" data-p="${v[1]}">${v[0]}</option>`).join('')}</select><span class="pr" id="pr_${p.id}">From ${inr(from(p))}</span><button class="btn" onclick="add('${p.id}')">Add to basket</button></div></div>`}
+function home(){cat='';q='';$('#q').value='';$('#page').innerHTML=`<section class="hero"><div class="hin"><div><span class="tagl">शुद्धता एवं स्वाद – गुणवता के साथ</span><h1>Aapka Apna<b>लढ्ढाजी</b></h1><h3 class="f">Dry Fruits, Kirana aur Masala</h3><p>Authentic spices, dal-rice and all daily essentials, delivered straight to your door.</p><div class="hs"><input id="hq" placeholder="Masala, dal, chawal dhundho..."><button onclick="search($('#hq').value)">Search</button></div><div class="pop">Popular:${['Doodh Masala','Pani Puri','Chawal','Chai','Dal'].map(x=>`<a onclick="search('${x}')">${x}</a>`).join('')}</div></div><div class="pic">🛒<div class="trust">🏅 <b>Trusted Since 1985</b><br>Family-run · Authentic</div></div></div></section>
+<div class="wrap sec"><div class="eyebrow">Browse Aisles</div><h2>All Categories</h2><span style="color:var(--mute)">Browse all our products</span>${cats()}
+<div class="band"><div><small>New Arrival</small><h2 class="f" style="margin:4px 0;color:#fff;font-style:normal">केसरश्री दूध मसाला</h2><span style="color:#f3dcc7">Kesar, elaichi aur dry fruits se bana, har glass doodh ko khaas banaiye</span></div><button class="btn" style="background:var(--gold);color:var(--m2)" onclick="add('p1')">Buy Now</button></div>
+<div class="eyebrow">Best sellers</div><h2>Ghar ki zarurat</h2><div class="grid">${P.slice(0,8).map(card).join('')}</div>
+<div style="height:26px"></div><div class="feat"><div>🏪<b class="f" style="display:block">Authentic Brand</b><p>Direct from the maker, no middlemen.</p></div><div>🚚<b class="f" style="display:block">Fast Delivery</b><p>Delivered within 1 to 2 business days.</p></div><div>✅<b class="f" style="display:block">Quality Assured</b><p>Every product picked for freshness and quality.</p></div></div></div>`;
+$('#hq').onkeydown=e=>{if(e.key==='Enter')search(e.target.value)};scrollTo(0,0)}
+function cats(){return `<div class="cats">${CATS.map(c=>`<div class="cat ${cat===c[0]?'on':''}" onclick="showCat('${c[0]}')"><div>${c[1]}</div><small>${c[2]}</small></div>`).join('')}</div>`}
+function list(items,title){$('#page').innerHTML=`<div class="wrap sec"><div class="eyebrow">Browse Aisles</div><h2>${title}</h2>${cats()}<div class="grid">${items.map(card).join('')||'<p style="color:var(--mute)">No sample products in this aisle yet. The real store loads every product from the shop\'s own sheet.</p>'}</div></div>`;scrollTo(0,0)}
+function showCats(){cat='';list(P,'All Categories')}
+function showCat(c){cat=c;list(P.filter(p=>p.cat===c),CATS.find(x=>x[0]===c)[2])}
+function search(s){q=s.toLowerCase().trim();cat='';$('#q').value=s;list(P.filter(p=>(p.hi+p.en+p.cat).toLowerCase().includes(q)||q.split(' ').some(w=>w&&p.en.toLowerCase().includes(w))),'Results for “'+s.replace(/[<>&"]/g,'')+'”')}
+$('#q').onkeydown=e=>{if(e.key==='Enter')search(e.target.value)};
+function add(id){const p=P.find(x=>x.id===id),sel=$('#v_'+id),v=sel?sel.value:p.v[0][0],price=p.v.find(x=>x[0]===v)[1];const ex=cart.find(c=>c.id===id&&c.v===v);ex?ex.n++:cart.push({id,v,price,n:1});$('#cc').textContent=cart.reduce((s,c)=>s+c.n,0);toast(p.en+' ('+v+') added');drawCart()}
+function drawCart(){const sub=cart.reduce((s,c)=>s+c.price*c.n,0),del=sub>=499||!sub?0:40;$('#dl').innerHTML=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);return `<div class="ci"><span style="font-size:28px">${p.e}</span><div style="flex:1"><b>${p.hi}</b><div style="color:var(--mute);font-size:12.5px">${c.v} · ${inr(c.price)}</div></div><div class="q"><button onclick="qty(${i},-1)">−</button>${c.n}<button onclick="qty(${i},1)">+</button></div></div>`}).join('')||'<p style="color:var(--mute)">Your basket is empty.</p>';
+$('#df').innerHTML=cart.length?`<div style="display:flex;justify-content:space-between">Subtotal<b>${inr(sub)}</b></div><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:13px">Delivery<span>${del?inr(del):'Free over ₹499'}</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="checkout()">Checkout · ${inr(sub+del)}</button>`:''}
+function qty(i,d){cart[i].n+=d;if(cart[i].n<1)cart.splice(i,1);$('#cc').textContent=cart.reduce((s,c)=>s+c.n,0);drawCart()}
+function openCart(){drawCart();$('#drawer').classList.add('on')}function closeCart(){$('#drawer').classList.remove('on')}
+function checkout(){closeCart();const sub=cart.reduce((s,c)=>s+c.price*c.n,0),del=sub>=499?0:40;$('#page').innerHTML=`<div class="wrap"><div class="eyebrow">Checkout</div><h2 class="f" style="color:var(--m);font-style:italic">Delivery details</h2><div class="card"><form class="form" onsubmit="place(event,${sub+del})"><label>Name<input value="Sample Customer" required></label><label>Phone<input value="98XXXXXX00" required></label><label>Address<input value="12, Sample Society, Demo Nagar" required></label><label>Delivery slot<select><option>Tomorrow, 9 am to 1 pm</option><option>Tomorrow, 4 pm to 8 pm</option></select></label><label>Payment<select><option>Cash on delivery</option><option>UPI on delivery</option></select></label><button class="btn">Place order · ${inr(sub+del)}</button></form></div>
+<div class="card"><b>Your items</b>${cart.map(c=>{const p=P.find(x=>x.id===c.id);return `<div style="display:flex;justify-content:space-between;padding:4px 0">${p.hi} · ${c.v} × ${c.n}<span>${inr(c.price*c.n)}</span></div>`}).join('')}</div></div>`;scrollTo(0,0)}
+function place(e,t){e.preventDefault();const no='LDJ-'+(10235+orders.length);orders.unshift({no,who:'Sample Customer',items:cart.reduce((s,c)=>s+c.n,0),total:t,st:'Placed',on:new Date().toISOString().slice(0,10)});cart=[];$('#cc').textContent=0;track(no)}
+function track(no){const o=orders.find(x=>x.no===no)||orders[0];const S=['Placed','Packed','Out for delivery','Delivered'];$('#page').innerHTML=`<div class="wrap"><div class="eyebrow">My orders</div><h2 class="f" style="color:var(--m);font-style:italic">${no?'Order placed. Thank you!':'Track your order'}</h2>${orders.map(x=>`<div class="card"><b>${x.no}</b> · ${x.items} items · ${inr(x.total)}<div class="steps">${S.map(s=>`<span class="${S.indexOf(s)<=S.indexOf(x.st)?'on':''}">${s}</span>`).join('')}</div><small style="color:var(--mute)">Ordered ${x.on}. In the demo, move it along from the Admin panel.</small></div>`).join('')}</div>`;scrollTo(0,0)}
+// admin
+let at='dash';
+function setMode(m){$('#shop').style.display=m==='shop'?'':'none';$('#admin').style.display=m==='admin'?'':'none';$('#m1').classList.toggle('on',m==='shop');$('#m2').classList.toggle('on',m==='admin');if(m==='admin')adm();else home()}
+function adm(){const N=[['dash','Dashboard'],['ord','Orders'],['prod','Products'],['cat','Categories'],['imp','Import from Excel']];const S=['Placed','Packed','Out for delivery','Delivered','Cancelled'];
+const body={dash:()=>`<div class="kp"><div>Orders today<b>${orders.filter(o=>o.st==='Placed').length}</b></div><div>To pack<b>${orders.filter(o=>o.st==='Placed').length}</b></div><div>Out for delivery<b>${orders.filter(o=>o.st==='Out for delivery').length}</b></div><div>Products<b>${P.length}</b></div></div><p style="color:var(--mute)">Sample numbers. The real panel shows the shop's live orders.</p>`,
+ord:()=>`<div class="tw"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>${orders.map((o,i)=>`<tr><td>${o.no}</td><td>${o.who}</td><td>${o.items}</td><td>${inr(o.total)}</td><td><select onchange="orders[${i}].st=this.value;toast('${o.no} is now '+this.value)">${S.map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`,
+prod:()=>`<div class="tw"><table><thead><tr><th>Product</th><th>English</th><th>Category</th><th>Variants</th><th>From</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.e} ${p.hi}</td><td>${p.en}</td><td>${CATS.find(c=>c[0]===p.cat)[2]}</td><td>${p.v.map(v=>v[0]+' '+inr(v[1])).join(', ')}</td><td>${inr(from(p))}</td></tr>`).join('')}</tbody></table></div>`,
+cat:()=>`<div class="tw"><table><thead><tr><th>Category</th><th>Products</th></tr></thead><tbody>${CATS.map(c=>`<tr><td>${c[1]} ${c[2]}</td><td>${P.filter(p=>p.cat===c[0]).length}</td></tr>`).join('')}</tbody></table></div>`,
+imp:()=>`<div class="card"><b>Import from the SKU sheet</b><p style="color:var(--mute)">The shop keeps its product list in Excel. Upload it here and every row becomes a product, with its weight variants and Hindi name.</p><button class="btn" onclick="toast('Demo: 0 new rows, the sample list is already loaded')">Choose Excel file</button></div>`};
+$('#admin').innerHTML=`<div class="adm"><aside>${N.map(n=>`<a class="${n[0]===at?'on':''}" onclick="at='${n[0]}';adm()">${n[1]}</a>`).join('')}</aside><main><h2 class="f" style="margin:0 0 12px;color:var(--m)">${N.find(n=>n[0]===at)[1]}</h2>${body[at]()}</main></div>`}
+home();
+</script>
+</body>
+</html>
